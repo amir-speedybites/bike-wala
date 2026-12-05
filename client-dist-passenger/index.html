@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Lahore mein bike ride book karein — apna kiraya offer karein, driver accept kare ya apna kiraya bheje."
+    />
+    <!-- Manifest link yahan NAHI likha: Bun ka HTML bundler absolute link ko
+         file samajh kar build fail kar deta hai — deploy build index.html
+         mein static link inject karta hai; main.tsx wali injection fallback
+         hai (manifest-passenger.webmanifest). -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0d9488" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d9488" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Bike Wala" />
+    <!-- Plus Jakarta Sans (Speedy Bites jaisi font): <link> se load hoti hai —
+         theme.css mein @import ke tor par hoti to Tailwind compile ke baad
+         ghalat jagah chali jati (CSS @import rules must precede all rules). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link rel="icon" href="data:," />
+    <title>Bike Wala</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-z09vsh4w.css"><script type="module" crossorigin src="./assets/index-afj4tnkr.js"></script>  <link rel="manifest" href="/passenger/manifest-passenger.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
