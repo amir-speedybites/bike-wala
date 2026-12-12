@@ -13,8 +13,6 @@
     <meta property="og:description" content="Saanp se bacho, seerhi se jeeto! Link kholo aur direct game khelo, doston ko invite karo." />
     <meta property="og:image" content="icon-512.png" />
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
-    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -1032,6 +1030,102 @@
         .bigbtn.local{ min-height:45px; } .roomcard .bigbtn{ min-height:43px; }
         #fbBtn,#guestBtn{ min-height:40px; }
       }
+
+      /* ================= v1.23 COMPACT + INVITE =================
+         Amir ke phone par Private Room Create/Join buttons bottom
+         nav ke peeche kat rahe thay (status bar ki wajah se height
+         kam). Lobby aur compact: sab rows thori chhoti, khaali
+         acctMsg/setupError jagah nahi lete, Invite button room
+         card ke andar. Create/CODE/Join + Invite nav ke UPAR
+         poori tarah visible. */
+      body:not(.in-game) .wrap{ padding:6px 11px calc(70px + env(safe-area-inset-bottom)); }
+      .brand .logo{ width:32px; height:32px; border-radius:11px; }
+      .brand h1{ font-size:1.32rem; }
+      .brand p{ font-size:.58rem; }
+      .lobby{ gap:4px; padding-top:4px; }
+      .tb-ava{ width:34px; height:34px; font-size:1.05rem; }
+      .gear{ width:32px; height:32px; min-height:32px; }
+      .sidechip{ min-height:32px; font-size:.72rem; }
+      #fbBtn,#guestBtn{ min-height:36px; font-size:.84rem; }
+      #acctMsg{ margin:0; }
+      #acctMsg:empty{ display:none; }
+      #setupError:empty{ display:none; }
+      .sechead h3{ font-size:.96rem; }
+      .minilbl{ margin:0 2px 3px; font-size:.6rem; line-height:1.25; }
+      .matchcard{ padding:7px 8px; border-radius:18px; }
+      .matchcard .sechead{ margin-bottom:4px; }
+      .entryrow{ gap:7px; margin:0 0 5px; }
+      .entryrow button{ min-height:38px; border-radius:13px; }
+      .entryrow .eamt{ font-size:1.02rem; }
+      .matchcard .pcount{ margin:0 0 6px; }
+      .matchcard .pcount button{ min-height:38px; }
+      .bigbtn.online{ min-height:42px; font-size:1.1rem; }
+      .offbox{ gap:5px; }
+      .offbox .pcount button{ min-height:40px; }
+      .bigbtn.local{ min-height:40px; font-size:1rem; }
+      .roomcard{ padding:7px 8px; border-radius:18px; }
+      .roomcard .sechead{ margin-bottom:5px; }
+      .privrow1{ gap:7px; margin-bottom:6px; }
+      .privrow1 input{ padding:7px 11px; }
+      #onlineCountRow button{ min-height:36px; }
+      .roomcard .btnrow{ gap:7px; }
+      .roomcard .bigbtn{ min-height:40px; font-size:.94rem; }
+      .roomcard input#roomInput{ padding:7px 4px; }
+      .invitebtn{ width:100%; margin-top:6px; border:none; cursor:pointer; min-height:40px;
+        border-radius:14px; font-family:"Fredoka",sans-serif; font-weight:700; font-size:1rem; color:#fff;
+        background:linear-gradient(180deg,#f472b6,#db2777 55%,#9d174d);
+        box-shadow:0 5px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.45); }
+      .invitebtn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+      /* invite share sheet */
+      .invcode{ font-family:"Fredoka",sans-serif; font-weight:700; font-size:2rem; letter-spacing:.22em;
+        color:#ffe9a8; background:rgba(0,0,0,.35); border:2.5px dashed rgba(255,201,60,.8);
+        border-radius:16px; padding:10px 6px 10px 14px; margin:10px 0 14px; }
+      .invbtns{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+      .invbtns button{ border:none; cursor:pointer; min-height:52px; border-radius:15px;
+        font-family:"Fredoka",sans-serif; font-weight:700; font-size:.98rem; color:#fff;
+        box-shadow:0 5px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.4); }
+      .invbtns .inv-share{ grid-column:1/-1; background:linear-gradient(180deg,#f472b6,#db2777 55%,#9d174d); font-size:1.08rem; }
+      .invbtns .inv-fb{ background:linear-gradient(180deg,#5db2ff,#1877f2 55%,#0d4fc4); }
+      .invbtns .inv-wa{ background:linear-gradient(180deg,#4ade80,#16a34a 55%,#166534); }
+      .invbtns .inv-copy{ background:linear-gradient(180deg,#fbbf24,#f59e0b 55%,#b45309); color:#4a2c00; }
+      .invbtns .inv-close{ background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.3)); }
+
+      .lobby>*,.matchcard>*,.offbox>*,.roomcard>*{ flex:none; }
+      .brand .logo{ width:30px; height:30px; }
+      .sidechip{ min-height:30px; }
+      #fbBtn,#guestBtn{ min-height:34px; }
+      .entryrow button{ min-height:36px; }
+      .matchcard .pcount button{ min-height:36px; }
+      .bigbtn.online{ min-height:40px; }
+      .offbox .pcount button{ min-height:38px; }
+      .bigbtn.local{ min-height:38px; }
+      .roomcard .bigbtn{ min-height:38px; }
+      .invitebtn{ min-height:38px; }
+      #onlineCountRow button{ min-height:34px; }
+      .privrow1 input{ padding:6px 11px; }
+      @media (min-height:860px){
+        .entryrow button{ min-height:46px; } .matchcard .pcount button{ min-height:44px; }
+        .bigbtn.online{ min-height:50px; } .offbox .pcount button{ min-height:48px; }
+        .bigbtn.local{ min-height:48px; } .roomcard .bigbtn{ min-height:46px; }
+        .invitebtn{ min-height:48px; } #fbBtn,#guestBtn{ min-height:44px; }
+        .sidechip{ min-height:36px; }
+      }
+
+      /* friends presence (online dot) */
+      .mycodebox{ text-align:center; background:rgba(0,0,0,.32); border:2px dashed rgba(255,201,60,.75);
+        border-radius:16px; padding:9px 8px; margin-bottom:12px; }
+      .mycodebox .mc-lbl{ font-size:.72rem; font-weight:800; color:#f3c6e3; letter-spacing:.06em; }
+      .mycodebox .mc-code{ font-family:"Fredoka",sans-serif; font-weight:700; font-size:1.7rem;
+        letter-spacing:.24em; color:#ffe9a8; line-height:1.15; }
+      .mycodebox button{ border:none; cursor:pointer; border-radius:11px; min-height:38px; padding:0 16px;
+        font-family:"Fredoka",sans-serif; font-weight:700; color:#4a2c00;
+        background:linear-gradient(180deg,#ffe066,#f5b301 55%,#d98e00); box-shadow:0 4px 0 rgba(0,0,0,.35); }
+      .friendrow .fava{ position:relative; }
+      .onlinedot{ position:absolute; right:-1px; bottom:-1px; width:15px; height:15px; border-radius:50%;
+        background:#9ca3af; border:2.5px solid #4a0740; }
+      .onlinedot.on{ background:#22c55e; box-shadow:0 0 9px #22c55e; }
+      .fstatus{ font-size:.72rem; font-weight:800; color:#f3c6e3; }
+      .fstatus.on{ color:#4ade80; }
     </style>
   </head>
   <body>
@@ -1146,6 +1240,7 @@
             <input id="roomInput" maxlength="6" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;" aria-label="Room code to join" />
             <button class="bigbtn join" id="joinBtn" type="button">🔑 Join</button>
           </div>
+          <button class="invitebtn" id="inviteBtn" type="button">📨 Doston ko Invite Karo</button>
         </div>
         <p id="setupError" role="alert"></p>
       </section>
@@ -1172,14 +1267,37 @@
       <div class="sheet hidden" id="friendsSheet" role="dialog" aria-modal="true" aria-label="Friends">
         <div class="sheet-card">
           <h3>👥 Dost</h3>
-          <p class="sheet-sub">Dost add karo, room code bhejo, saath khelo!</p>
+          <p class="sheet-sub">Dost ka Friend Code add karo — online dost ke saath hara dot nazar ayega!</p>
+          <div class="mycodebox">
+            <div class="mc-lbl">MERA FRIEND CODE — ye doston ko do</div>
+            <div class="mc-code" id="myFriendCode">------</div>
+            <button id="myCodeCopy" type="button">📋 Code Copy Karo</button>
+          </div>
           <div class="addfriend">
             <input id="friendName" maxlength="16" placeholder="Dost ka naam" autocomplete="off" />
-            <input id="friendCode" maxlength="6" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;" />
+            <input id="friendCode" maxlength="6" placeholder="FRIEND CODE" autocomplete="off" style="text-transform:uppercase;" />
             <button id="friendAdd" type="button">Add</button>
           </div>
           <div id="friendList"></div>
           <button class="sheet-close" id="friendsClose" type="button">Band karo</button>
+        </div>
+      </div>
+
+
+      <!-- ============ INVITE DOSTON KO ============ -->
+      <div class="sheet hidden" id="inviteSheet" role="dialog" aria-modal="true" aria-label="Doston ko invite karo">
+        <div class="sheet-card">
+          <h3>📨 Doston ko Invite Karo</h3>
+          <p class="sheet-sub">Ye room code doston ko bhejo — wo game khol kar Join mein ye code dalenge aur tumhare saath khelenge!</p>
+          <div class="invcode" id="inviteCode">------</div>
+          <div class="invbtns">
+            <button class="inv-share" id="invShareBtn" type="button">📤 Share Karo (Facebook / WhatsApp)</button>
+            <button class="inv-fb" id="invFbBtn" type="button">f Facebook</button>
+            <button class="inv-wa" id="invWaBtn" type="button">WhatsApp</button>
+            <button class="inv-copy" id="invCopyBtn" type="button">📋 Code Copy</button>
+            <button class="inv-close" id="invCloseBtn" type="button">Band karo</button>
+          </div>
+          <p class="sheet-sub" id="inviteNote" style="margin-top:10px;"></p>
         </div>
       </div>
 
@@ -2565,14 +2683,28 @@ function fbSdkLogin(){
     }, { scope: "public_profile" });
   });
 }
-function fbPopupLogin(){
-  /* Popup ONLY — never the redirect flow. That flow threw the
-     player out of the game onto a firebaseapp.com error page
-     ("The requested action is invalid") while the Facebook provider
-     was not enabled yet. Any failure is handled inside the game. */
+function isWebViewApp(){
+  /* Android app ke andar page file:// se khulta hai aur popup
+     window WebView mein block ho jata hai (v1.22 mein Amir ke
+     phone par yahi hua). WebView mein redirect flow istemal karo:
+     page Firebase auth handler -> Facebook -> wapis game mein,
+     aur getRedirectResult() load par result uthata hai. */
+  var ua = navigator.userAgent || "";
+  return !!window.AndroidFS || /; wv\)/.test(ua) || location.protocol === "file:";
+}
+function fbProvider(){
   var provider = new firebase.auth.FacebookAuthProvider();
   provider.addScope("public_profile");
-  return fbAuth.signInWithPopup(provider);
+  return provider;
+}
+function fbPopupLogin(){
+  /* Desktop browser: popup theek chalta hai. */
+  return fbAuth.signInWithPopup(fbProvider());
+}
+function fbRedirectLogin(){
+  try{ localStorage.setItem("snakeLudoFbRedirect", String(Date.now())); }catch(e){}
+  showAcctMsg("Facebook khul raha hai — login karke wapis game mein aa jao ge…");
+  return fbAuth.signInWithRedirect(fbProvider());
 }
 function showAcctMsg(t){
   var el = document.getElementById("acctMsg");
@@ -2594,11 +2726,16 @@ function fbLoginFailed(e){
     msg = "Facebook login band ho gaya — phir try karo, ya Guest se khelo.";
   } else if (code === "auth/account-exists-with-different-credential"){
     msg = "Ye Facebook account pehle se Guest session se juda hai — Sign out karke pehle Facebook dabao, ya Guest se khelo.";
+  } else if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment"){
+    msg = "Facebook login window block ho gaya — phir Facebook dabao, ya Guest se khelo.";
+  } else if (code === "auth/network-request-failed"){
+    msg = "Internet ka masla hai — connection check karke phir Facebook dabao.";
+  } else if (code === "auth/unauthorized-domain" || code === "auth/operation-not-allowed"){
+    msg = "Facebook login is app ke liye abhi publish nahi hua — Guest se khelo, jald aa raha hai.";
   } else {
-    /* Provider not enabled yet / popup blocked / domain not allowed /
-       network — player ko bahar wale error page par kabhi nahi bhejna. */
-    msg = "Facebook login abhi tayyar nahi, Guest se khelo.";
+    msg = "Facebook login nahi ho saka — phir try karo, ya Guest se khelo.";
   }
+  if (code) msg += " (" + code + ")";
   showAcctMsg(msg);
   showError(msg);
   highlightGuest();
@@ -2611,6 +2748,12 @@ function fbLogin(){
        profile reopens next visit instead of asking for login again. */
     return fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
   }).then(function(){
+    if (isWebViewApp()){
+      /* App/WebView: popup block hota hai, redirect hi chalega.
+         Backend tayyar hai (Meta app + Firebase Facebook provider
+         ON) — result wapis aane par getRedirectResult uthayega. */
+      return fbRedirectLogin();
+    }
     if (FACEBOOK_APP_ID !== "PASTE_FACEBOOK_APP_ID"){
       return loadFbSdk().then(function(){ return fbSdkLogin(); });
     }
@@ -2944,6 +3087,8 @@ function enterOnlineRoom(){
   dicereadEl.classList.remove("show"); diceFaces = [1,2,3,4];
   fitCamera();
   updateShareBar(); shareNote("");
+  publishPresence();
+  if (pendingInvite){ pendingInvite = false; setTimeout(openInviteSheet, 450); }
   setStatus("Connecting to room <b>" + esc(roomCode) + "</b>…");
   roomRef = fbDb.ref("rooms/" + roomCode);
   pushGameHistory();
@@ -3149,7 +3294,7 @@ document.getElementById("startGameBtn").addEventListener("click", function(){
 });
 /* ---- Room code sharing: WhatsApp / Facebook / copy ---- */
 function shareMessage(){
-  return "Snake Ludo khelo mere saath! Room code: " + roomCode + " — game kholo, Join Room mein ye code dalo.";
+  return "Snake Ludo khelo mere saath! 🎲🐍\nRoom code: " + roomCode + "\nGame yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/\nPrivate Room ke Join mein ye code dalo!";
 }
 function openExternal(url){
   var a = document.createElement("a");
@@ -3902,6 +4047,31 @@ pcountRow.addEventListener("click", function(e){
    session, so a returning player gets their own profile back. */
 if (firebaseConfig.apiKey !== "PASTE_API_KEY" && typeof firebase !== "undefined"){
   ensureFbInit().then(function(){
+    return fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+  }).then(function(){
+    /* Facebook redirect se wapis aaye hain to result yahan milega —
+       naam/photo ke saath signed-in lobby. Error ho to sach batao. */
+    return fbAuth.getRedirectResult().then(function(res){
+      var wasRedirect = false;
+      try{ wasRedirect = !!localStorage.getItem("snakeLudoFbRedirect");
+           localStorage.removeItem("snakeLudoFbRedirect"); }catch(e){}
+      if (res && res.user){
+        uid = res.user.uid; setAccountFromUser(res.user);
+        showError(""); showAcctMsg("");
+      } else if (wasRedirect && !(fbAuth.currentUser &&
+          fbAuth.currentUser.providerData.some(function(p){ return p.providerId === "facebook.com"; }))){
+        showAcctMsg("Facebook login mukammal nahi hua — phir Facebook dabao, ya Guest se khelo.");
+      }
+    }).catch(function(e){
+      var was=false;
+      try{ was=!!localStorage.getItem("snakeLudoFbRedirect");
+           localStorage.removeItem("snakeLudoFbRedirect"); }catch(_e){}
+      /* Baghair koshish ke load par error na dikhao — sirf asal
+         redirect koshish ke baad sach batao. */
+      if (was) fbLoginFailed(e);
+      else if (window.console && console.warn) console.warn("getRedirectResult:", e && e.code);
+    });
+  }).then(function(){
     fbAuth.onAuthStateChanged(function(user){
       if (user){ uid = user.uid; setAccountFromUser(user); }
     });
@@ -3916,7 +4086,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.22", getSaved:loadSaved, continueGame:continueGame,
+window.SnakeLudo = { version:"1.23", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
@@ -3931,6 +4101,143 @@ window.SnakeLudo = { version:"1.22", getSaved:loadSaved, continueGame:continueGa
       return { uid:id, name:p.name, color:p.color, position:p.position || 0,
                online:p.online !== false, micOn:!!p.micOn };
     }) : [] }; } };
+
+/* ============================================================
+   v1.23 INVITE — "Facebook pe kasay logo ko invite karo"
+   Lobby ka bara Invite button: private room banao (agar pehle
+   se room nahi) aur share sheet kholo — Android share /
+   Facebook / WhatsApp / Copy, Roman Urdu message + room code.
+   ============================================================ */
+
+/* ============================================================
+   v1.23 FRIENDS PRESENCE — "Ludo star mie Jo add hota hai wo
+   online Nazar ata hai". Har player ka apna Friend Code hai
+   (phone par save). Game khulte hi presence publish hoti hai:
+   rooms/FP<friendcode> (existing rules rooms/$room auth!=null
+   ke andar — rules change NAHI chahiye), onDisconnect par
+   offline. Friends screen har dost ki presence parh kar hara
+   online dot / offline + last seen dikhati hai.
+   ============================================================ */
+var myFriendCode = "";
+try{
+  myFriendCode = (localStorage.getItem("snakeLudoFriendCode") || "").toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(myFriendCode)){
+    myFriendCode = makeCode();
+    localStorage.setItem("snakeLudoFriendCode", myFriendCode);
+  }
+}catch(e){ myFriendCode = makeCode(); }
+function presenceRef(code){ return fbDb.ref("rooms/FP" + code); }
+function publishPresence(){
+  if (!fbDb || !uid || !myFriendCode) return;
+  var data = { presence:true, name:nickname(),
+    avatar:(window.SL ? SL.avatar : ""), photo:account.photo || "",
+    online:true, lastSeen:firebase.database.ServerValue.TIMESTAMP,
+    room:(mode === "online" && roomCode) ? roomCode : "" };
+  var ref = presenceRef(myFriendCode);
+  ref.onDisconnect().update({ online:false,
+    lastSeen:firebase.database.ServerValue.TIMESTAMP, room:"" });
+  ref.set(data).catch(function(e){
+    if (window.console && console.warn) console.warn("presence publish failed:", e && e.code, e && e.message);
+  });
+  var el = document.getElementById("myFriendCode");
+  if (el) el.textContent = myFriendCode;
+}
+var presenceStarted = false;
+function startPresence(){
+  if (presenceStarted) { publishPresence(); return; }
+  presenceStarted = true;
+  fbConnect().then(function(){
+    publishPresence();
+    setInterval(publishPresence, 30000);
+  }).catch(function(e){
+    presenceStarted = false;
+    if (window.console && console.warn) console.warn("presence start failed:", e && e.code, e && e.message);
+  });
+}
+function fetchPresence(code){
+  code = String(code || "").toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return Promise.resolve(null);
+  return fbConnect().then(function(){
+    return presenceRef(code).once("value");
+  }).then(function(snap){
+    var v = snap.val();
+    if (!v || !v.presence) return null;
+    /* heartbeat 30s ka hai — 90s se purani online = offline samjho */
+    var fresh = v.lastSeen && (Date.now() - v.lastSeen < 90000);
+    return { name:v.name || "", avatar:v.avatar || "", photo:v.photo || "",
+             online:!!v.online && fresh, lastSeen:v.lastSeen || 0, room:v.room || "" };
+  }).catch(function(){ return null; });
+}
+window.SnakeLudoPresence = { myCode:function(){ return myFriendCode; },
+  publish:publishPresence, start:startPresence, fetch:fetchPresence };
+document.getElementById("myCodeCopy").addEventListener("click", function(){
+  legacyCopy(myFriendCode, function(){
+    var el = document.getElementById("myFriendCode");
+    if (el){ var old = el.textContent; el.textContent = "COPY ✓";
+      setTimeout(function(){ el.textContent = myFriendCode; }, 1200); }
+  });
+});
+/* game khulte hi online nazar aao (thori dair baad, lobby pehle) */
+setTimeout(startPresence, 1800);
+
+var pendingInvite = false;
+function inviteMessage(){
+  return "Snake Ludo khelo mere saath! 🎲🐍\n" +
+    "Room code: " + roomCode + "\n" +
+    "Game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/\n" +
+    "Private Room ke Join mein ye code dalo — phir hum saath khelenge!";
+}
+function openInviteSheet(code){
+  if (code) roomCode = code;
+  if (!roomCode) return;
+  document.getElementById("inviteCode").textContent = roomCode;
+  document.getElementById("inviteNote").textContent = "";
+  document.getElementById("inviteSheet").classList.remove("hidden");
+}
+function closeInviteSheet(){
+  document.getElementById("inviteSheet").classList.add("hidden");
+}
+function inviteFriends(){
+  audio();
+  if (roomCode && mode === "online"){ openInviteSheet(); return; }
+  /* Pehle private room banao, phir invite sheet khulegi
+     (enterOnlineRoom pendingInvite dekh kar). */
+  pendingInvite = true;
+  showError("Room ban raha hai — phir doston ko invite bhejo…");
+  createRoom();
+}
+document.getElementById("inviteBtn").addEventListener("click", inviteFriends);
+document.getElementById("invCloseBtn").addEventListener("click", closeInviteSheet);
+document.getElementById("invShareBtn").addEventListener("click", function(){
+  var msg = inviteMessage();
+  if (navigator.share){
+    navigator.share({ title: "Snake Ludo", text: msg }).catch(function(){});
+  } else {
+    /* WebView mein share API nahi — copy + Facebook sharer. */
+    legacyCopy(msg, function(){
+      document.getElementById("inviteNote").textContent = "Invite copy ho gaya — Facebook par paste karke post karo!";
+    });
+    openExternal("https://www.facebook.com/sharer/sharer.php?quote=" +
+      encodeURIComponent(msg) + "&u=" + encodeURIComponent("https://www.facebook.com/"));
+  }
+});
+document.getElementById("invFbBtn").addEventListener("click", function(){
+  var msg = inviteMessage();
+  legacyCopy(msg, function(){
+    document.getElementById("inviteNote").textContent = "Invite copy ho gaya — Facebook par paste karo!";
+  });
+  openExternal("https://www.facebook.com/sharer/sharer.php?quote=" +
+    encodeURIComponent(msg) + "&u=" + encodeURIComponent("https://www.facebook.com/"));
+});
+document.getElementById("invWaBtn").addEventListener("click", function(){
+  openExternal("https://wa.me/?text=" + encodeURIComponent(inviteMessage()));
+});
+document.getElementById("invCopyBtn").addEventListener("click", function(){
+  legacyCopy(inviteMessage(), function(){
+    document.getElementById("inviteNote").textContent = "Invite copy ho gaya: " + roomCode;
+  });
+});
+
 document.getElementById("createBtn").addEventListener("click", createRoom);
 document.getElementById("joinBtn").addEventListener("click", joinRoom);
 document.getElementById("leaveBtn").addEventListener("click", leaveGame);
@@ -4324,8 +4631,8 @@ requestAnimationFrame(function(){ animate(); });
   function friends(){ var f=lsGet('snakeLudoFriends',[]); return Array.isArray(f)?f:[]; }
   function inviteText(name){
     var code=(typeof roomCode!=='undefined' && roomCode)?roomCode:'';
-    if(code)return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Room code: '+code+' — game kholo, Join Room mein ye code dalo.';
-    return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Game kholo, Private Room banao aur code bhejo.';
+    if(code)return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Room code: '+code+' — game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/ Join mein ye code dalo.';
+    return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/';
   }
   function shareInvite(name,via){
     var msg=inviteText(name);
@@ -4353,10 +4660,26 @@ requestAnimationFrame(function(){ animate(); });
     f.forEach(function(fr,idx){
       var row=document.createElement('div'); row.className='friendrow';
       var av=document.createElement('div'); av.className='fava'; av.textContent=fr.avatar||'😀';
+      var dot=document.createElement('span'); dot.className='onlinedot'; av.appendChild(dot);
       var meta=document.createElement('div'); meta.className='fmeta';
       var nm=document.createElement('div'); nm.className='fname'; nm.textContent=fr.name;
-      var cd=document.createElement('div'); cd.className='fcode'; cd.textContent=fr.code?('CODE: '+fr.code):'Snake Ludo dost';
-      meta.appendChild(nm); meta.appendChild(cd);
+      var cd=document.createElement('div'); cd.className='fcode'; cd.textContent=fr.code?('FRIEND CODE: '+fr.code):'Snake Ludo dost';
+      var st=document.createElement('div'); st.className='fstatus'; st.textContent=fr.code?'Online check ho raha hai…':'';
+      meta.appendChild(nm); meta.appendChild(cd); meta.appendChild(st);
+      if(fr.code && window.SnakeLudoPresence){
+        window.SnakeLudoPresence.fetch(fr.code).then(function(pr){
+          if(!pr){ st.textContent='⚪ Offline'; return; }
+          if(pr.name) nm.textContent=pr.name;
+          if(pr.avatar) av.firstChild.textContent=pr.avatar;
+          if(pr.online){
+            dot.classList.add('on'); st.classList.add('on');
+            st.textContent='🟢 Online hai'+(pr.room?' — room '+pr.room+' mein hai':' — invite bhejo!');
+          } else {
+            var mins=pr.lastSeen?Math.max(1,Math.round((Date.now()-pr.lastSeen)/60000)):0;
+            st.textContent='⚪ Offline'+(mins?(' — '+mins+' min pehle online tha'):'');
+          }
+        });
+      }
       var btns=document.createElement('div'); btns.className='fbtns';
       [['wa','WhatsApp'],['fb','Facebook'],['copy','Copy']].forEach(function(v){
         var b=document.createElement('button'); b.type='button'; b.textContent=v[1];
@@ -4375,7 +4698,12 @@ requestAnimationFrame(function(){ animate(); });
       list.appendChild(row);
     });
   }
-  function openFriends(){ renderFriends(); var s=$('friendsSheet'); if(s)s.classList.remove('hidden'); }
+  function openFriends(){
+    var mc=$('myFriendCode');
+    if(mc && window.SnakeLudoPresence) mc.textContent=window.SnakeLudoPresence.myCode();
+    if(window.SnakeLudoPresence) window.SnakeLudoPresence.start();
+    renderFriends(); var s=$('friendsSheet'); if(s)s.classList.remove('hidden');
+  }
   SL.openFriends=openFriends;
   on('friendsClose',function(){ $('friendsSheet').classList.add('hidden'); });
   on('navFriends',openFriends);
