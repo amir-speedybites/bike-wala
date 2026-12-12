@@ -1721,6 +1721,7 @@ body.in-game .chiprow{padding-top:2px;padding-bottom:1px;}
 body.in-game .roomline .rl{font-size:.86rem;}
 .lobbytoast{bottom:118px;padding:7px 14px;font-size:.8rem;white-space:nowrap;max-width:94vw;}
 </style>
+<style id="v137css">/* v1.37 clear board: no butterflies/birds/leaves/fireflies/vines/rays */ #jungleAnim,#jungleFg{display:none !important;}</style>
 </head>
   <body>
     <div id="splash" aria-hidden="true">
@@ -2187,11 +2188,11 @@ var PLAYERS = [
 ];
 var COLOR_SLOT = { green:0, red:1, blue:2, yellow:3 };
 var SNAKES = [ /* v1.32 Board 08 saanp: gehra hara glossy, sab yahi look */
-  { head:99, tail:54, name:"Green serpent",   base:"#7c3aed", dark:"#3b1470", light:"#c4b5fd" },
-  { head:87, tail:49, name:"Emerald serpent", base:"#6d28d9", dark:"#320f63", light:"#a78bfa" },
-  { head:70, tail:26, name:"Forest serpent",  base:"#0d9488", dark:"#064e45", light:"#6ee7c8" },
-  { head:56, tail:18, name:"Teal serpent",    base:"#8b5cf6", dark:"#421a8f", light:"#d8ccff" },
-  { head:43, tail:5,  name:"Jungle serpent",  base:"#059669", dark:"#04503c", light:"#5eead4" }
+  { head:99, tail:54, name:"Green serpent",   base:"#15803d", dark:"#052e16", light:"#86efac" },
+  { head:87, tail:49, name:"Ruby serpent",    base:"#dc2626", dark:"#450a0a", light:"#fca5a5" },
+  { head:70, tail:26, name:"Royal serpent",   base:"#1d4ed8", dark:"#172554", light:"#93c5fd" },
+  { head:56, tail:18, name:"Orange serpent",  base:"#ea580c", dark:"#431407", light:"#fdba74" },
+  { head:43, tail:5,  name:"Magenta serpent", base:"#c026d3", dark:"#4a044e", light:"#f0abfc" }
 ];
 var LADDERS = [
   { from:6, to:25, color:0x8a4d12 }, { from:11, to:40, color:0x9c5a10 }, { from:17, to:69, color:0x7c3f08 },
@@ -4928,7 +4929,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.36", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.37", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
