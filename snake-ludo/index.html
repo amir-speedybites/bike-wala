@@ -3294,7 +3294,7 @@ document.getElementById("startGameBtn").addEventListener("click", function(){
 });
 /* ---- Room code sharing: WhatsApp / Facebook / copy ---- */
 function shareMessage(){
-  return "Snake Ludo khelo mere saath! 🎲🐍\nRoom code: " + roomCode + "\nGame yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/\nPrivate Room ke Join mein ye code dalo!";
+  return "Snake Ludo khelo mere saath! 🎲🐍\nRoom code: " + roomCode + "\nGame yahan kholo: https://snake-ludo.up.railway.app\nPrivate Room ke Join mein ye code dalo!";
 }
 function openExternal(url){
   var a = document.createElement("a");
@@ -4184,7 +4184,7 @@ var pendingInvite = false;
 function inviteMessage(){
   return "Snake Ludo khelo mere saath! 🎲🐍\n" +
     "Room code: " + roomCode + "\n" +
-    "Game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/\n" +
+    "Game yahan kholo: https://snake-ludo.up.railway.app\n" +
     "Private Room ke Join mein ye code dalo — phir hum saath khelenge!";
 }
 function openInviteSheet(code){
@@ -4631,8 +4631,8 @@ requestAnimationFrame(function(){ animate(); });
   function friends(){ var f=lsGet('snakeLudoFriends',[]); return Array.isArray(f)?f:[]; }
   function inviteText(name){
     var code=(typeof roomCode!=='undefined' && roomCode)?roomCode:'';
-    if(code)return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Room code: '+code+' — game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/ Join mein ye code dalo.';
-    return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Game yahan kholo: https://amir-speedybites.github.io/bike-wala/snake-ludo/';
+    if(code)return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Room code: '+code+' — game yahan kholo: https://snake-ludo.up.railway.app Join mein ye code dalo.';
+    return 'Snake Ludo khelo mere saath'+(name?', '+name:'')+'! Game yahan kholo: https://snake-ludo.up.railway.app';
   }
   function shareInvite(name,via){
     var msg=inviteText(name);
