@@ -1711,6 +1711,16 @@ body.in-game .pdice svg{width:38px;height:38px;}
 body.in-game .controls .ibtn{width:40px;height:40px;min-height:40px;}
 body.in-game .chiprow{padding-top:2px;padding-bottom:1px;}
 </style>
+
+<style id="v136css">
+/* v1.36: pot pill board par nahi (pot ab top roomline mein), TURN badge +
+   TURN TIMER label band taake player card se overlap na ho, toast chhota
+   single-line. Active card gold border + dice pulse se saaf pata chalta hai. */
+.chip .turntag{display:none !important;}
+.timerlabel{display:none !important;}
+body.in-game .roomline .rl{font-size:.86rem;}
+.lobbytoast{bottom:118px;padding:7px 14px;font-size:.8rem;white-space:nowrap;max-width:94vw;}
+</style>
 </head>
   <body>
     <div id="splash" aria-hidden="true">
@@ -2693,7 +2703,7 @@ SNAKES.forEach(function(def, si){
   var headMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(def.base) }); /* v1.34 exact deep head, light wash nahi */
   var lightMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(def.light) });
   var headGrp = new THREE.Group();
-  var hs = def.big ? 1.6 : 1.62;
+  var hs = def.big ? 1.85 : 1.9; /* v1.36 bara sar, ankhen/fangs saaf */
   headGrp.scale.set(hs, hs, hs);
   var skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), headMat);
   skull.scale.set(1.02, 0.72, 1.3); skull.castShadow = true;
@@ -2705,28 +2715,31 @@ SNAKES.forEach(function(def, si){
   [-1, 1].forEach(function(side){
     var eyeGrp = new THREE.Group();
     /* Design 8 eye: golden-yellow ball with a black slit pupil, on top of the head */
-    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.18 }));
-    ball.scale.set(1, 1.05, 0.82);
-    var slit = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshStandardMaterial({ color:0x14100a, roughness:0.3 }));
-    slit.scale.set(0.55, 1.05, 0.6); slit.position.set(0, 0.03, 0.09);
-    var brow = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 8), headMat);
-    brow.scale.set(1.05, 0.42, 1); brow.position.set(0, 0.052, -0.012);
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 14), new THREE.MeshBasicMaterial({ color:0xffffff }));
+    ball.scale.set(1, 1.05, 0.9);
+    /* v1.36: pupil ankh ke UPER — top-down camera se saaf nazar aye */
+    var slit = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 10), new THREE.MeshBasicMaterial({ color:0x14100a }));
+    slit.scale.set(0.6, 0.55, 1.05); slit.position.set(0, 0.13, 0.045);
+    var brow = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), headMat);
+    brow.scale.set(1.05, 0.35, 1); brow.position.set(0, 0.1, -0.1);
     eyeGrp.add(ball); eyeGrp.add(slit); eyeGrp.add(brow);
-    eyeGrp.position.set(side * 0.17, 0.27, 0.15);
+    eyeGrp.position.set(side * 0.185, 0.3, 0.16);
     headGrp.add(eyeGrp); eyes.push(eyeGrp);
     var nostril = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshStandardMaterial({ color:0x222222 }));
     nostril.position.set(side * 0.07, 0.06, 0.385); headGrp.add(nostril);
   });
   var tongueGrp = new THREE.Group();
   var tongueMat = new THREE.MeshStandardMaterial({ color:0xe0245e, roughness:0.35 });
-  var tMain = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.014, 0.24), tongueMat);
+  var tMain = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.02, 0.3), tongueMat);
   tMain.position.z = 0.12; tongueGrp.add(tMain);
   [-1,1].forEach(function(side){
     var fork = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.012, 0.13), tongueMat);
     fork.position.set(side * 0.036, 0, 0.285); fork.rotation.y = side * 0.5;
     tongueGrp.add(fork);
   });
-  [-1,1].forEach(function(side){ var fang=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.19,8), new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.3})); fang.rotation.x=Math.PI; fang.position.set(side*0.14,-0.16,0.36); headGrp.add(fang); });
+  /* v1.36: fangs bare, munh ke aage neeche ki taraf — uper se saaf dikhen
+     (pehle jabre ke neeche chhupe thay) */
+  [-1,1].forEach(function(side){ var fang=new THREE.Mesh(new THREE.ConeGeometry(0.058,0.3,10), new THREE.MeshBasicMaterial({color:0xffffff})); fang.rotation.x=Math.PI*0.78; fang.position.set(side*0.17,-0.05,0.44); headGrp.add(fang); });
   tongueGrp.position.set(0, -0.03, 0.39);
   headGrp.add(tongueGrp);
   grp.add(headGrp);
@@ -3227,7 +3240,7 @@ function startLocal(team){
   document.getElementById("gameUI").classList.remove("hidden");
   setInGame(true);
   document.body.classList.remove("online-mode");
-  roomLineEl.textContent = teamMode ? "TEAM UP 2v2 · You + Partner vs Bots" : (vsComputer ? "OFFLINE · You vs Computer" : "LOCAL GAME · this phone");
+  roomLineEl.textContent = (teamMode ? "TEAM UP 2v2 · You + Partner vs Bots" : (vsComputer ? "OFFLINE · You vs Computer" : "LOCAL GAME · this phone")) + ((window.SL && SL.offlinePot) ? " · Pot " + SL.offlinePot : "");
   overlay.classList.remove("show");
   tokens.forEach(function(tk, i){ tk.grp.visible = i < playerCount; tk.grp.position.copy(tokenPosFor(0, i)); tk.grp.rotation.y = 0; tk.grp.scale.set(1,1,1); });
   dicereadEl.classList.remove("show"); diceFaces = [1,2,3,4];
@@ -4915,7 +4928,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.33", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.36", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
@@ -5332,7 +5345,8 @@ requestAnimationFrame(function(){ animate(); });
     }
     SL.offlinePot=SL.entry*(count||4); SL.offlineType=SL.entryType;
     saveWallet(); renderWallet();
-    toast((SL.entryType==='gems'?'◆':'🪙')+' Entry '+SL.entry+' — pot '+(SL.entryType==='gems'?'◆':'🪙')+' '+SL.offlinePot);
+    /* v1.36: pot pill board ke numbers dhakta tha — toast band, pot
+       top roomline mein dikhta hai (startLocal) */
     return true;
   };
   SL.spendForRoom=function(code,entry,type){
@@ -5342,7 +5356,7 @@ requestAnimationFrame(function(){ animate(); });
     else { if(coins<entry)return false; coins-=entry; }
     m[code]={entry:entry,type:type,at:Date.now(),started:false};
     lsSet('snakeLudoPaid',m); saveWallet(); renderWallet();
-    toast((type==='gems'?'◆':'🪙')+' Entry '+entry+' — win and take the pot!');
+    /* v1.36: entry/pot toast band — online roomline mein Pot pehle se hai */
     return true;
   };
   SL.markStarted=function(code){
