@@ -2208,7 +2208,7 @@ LADDERS.forEach(function(l){ ladderMap[l.from] = l.to; });
    artwork. No dull or faded pastels. The big WHITE bold numbers on
    top carry a thick dark outline, so they read clearly on every
    vivid colour. */
-var TILE_COLORS = ["#1d3fd1", "#1a38bd"]; /* v1.38 One Colour 02 Royal Blue: sare khanay ek colour, halka shade */ /* v1.32 Board 08 Amir pick: turquoise + coral */
+var TILE_COLORS = ["#0061ff", "#0052f0"]; /* v1.39 FULL TEEZ vivid blue (Amir: madham bilkul na ho) */ /* v1.32 Board 08 Amir pick: turquoise + coral */
 
 /* ---------------- Shared state ---------------- */
 var mode = null;              /* 'local' | 'online' */
@@ -2382,10 +2382,10 @@ function tileTexture(num, colorCss){
   var c = document.createElement("canvas"); c.width = c.height = 512;
   var g = c.getContext("2d");
   g.scale(2, 2);
-  var pink = (colorCss !== "#1a38bd");
+  var pink = (colorCss !== "#0052f0");
   var base = g.createLinearGradient(0,0,0,256);
-  if (pink){ base.addColorStop(0,"#3b5bf0"); base.addColorStop(0.45,"#1d3fd1"); base.addColorStop(1,"#122a96"); }
-  else { base.addColorStop(0,"#3554e6"); base.addColorStop(0.55,"#1a38bd"); base.addColorStop(1,"#10267f"); }
+  if (pink){ base.addColorStop(0,"#3d8bff"); base.addColorStop(0.45,"#0061ff"); base.addColorStop(1,"#0040d9"); }
+  else { base.addColorStop(0,"#2f7bff"); base.addColorStop(0.55,"#0052f0"); base.addColorStop(1,"#0033b8"); }
   g.fillStyle = base; g.fillRect(0,0,256,256);
   var gloss = g.createLinearGradient(0,0,256,256);
   gloss.addColorStop(0,"rgba(255,255,255,.42)"); gloss.addColorStop(0.38,"rgba(255,255,255,.06)");
@@ -2421,14 +2421,14 @@ function drawNumberPlate(g, W, H, num){
      digit: real canvas shadowBlur across 100 plates is one of the
      slowest 2D operations there is and stalled the board's first
      appearance on modest phones. The offset copy looks the same. */
-  g.strokeStyle = "rgba(255,255,255,.95)"; g.lineWidth = fs * 0.13;
+  g.strokeStyle = "rgba(0,16,80,.85)"; g.lineWidth = fs * 0.15;
   g.strokeText(s, W/2 + 3 * k, cy + 5 * k);
-  g.fillStyle = "rgba(255,255,255,.95)";
+  g.fillStyle = "rgba(0,16,80,.85)";
   g.fillText(s, W/2 + 3 * k, cy + 5 * k);
-  g.strokeStyle = "#ffffff";
+  g.strokeStyle = "#001a66";
   g.strokeText(s, W/2, cy);
-  g.strokeText(s, W/2, cy); /* second pass deepens the dark outline */
-  g.fillStyle = "#2e1065";
+  g.strokeText(s, W/2, cy); /* v1.39 white bold number, gehra outline */
+  g.fillStyle = "#ffffff";
   g.fillText(s, W/2, cy);
 }
 function numberPlateTexture(num){
@@ -2686,20 +2686,20 @@ function snakeCurve(headSq, tailSq, seed){
   for (var i=0;i<=N;i++){
     var u = i/N;
     var env = Math.sin(u * Math.PI);
-    var lat = Math.sin(u * Math.PI * 2.3 + seed) * 0.40 * env;
-    pts.push(new THREE.Vector3(h.x + dx*u + px*lat, TILE_TOP + 0.20, h.z + dz*u + pz*lat));
+    var lat = Math.sin(u * Math.PI * 2.3 + seed) * 0.34 * env;
+    pts.push(new THREE.Vector3(h.x + dx*u + px*lat, TILE_TOP + 0.13, h.z + dz*u + pz*lat));
   }
   return new THREE.CatmullRomCurve3(pts);
 }
 var snakeObjs = [];
-var BIG_PROFILE = radiusProfile([[0,0.27],[0.07,0.345],[0.3,0.368],[0.55,0.345],[0.8,0.235],[0.93,0.125],[1,0.035]]);
-var SMALL_PROFILE = radiusProfile([[0,0.24],[0.08,0.34],[0.3,0.38],[0.55,0.34],[0.78,0.24],[0.92,0.13],[1,0.03]]); /* v1.38 natural taper: gardan patli, beech mota, dum nokdar */ /* v1.32 Board 08 mote saanp */
+var BIG_PROFILE = radiusProfile([[0,0.105],[0.07,0.135],[0.3,0.15],[0.55,0.14],[0.8,0.095],[0.93,0.05],[1,0.014]]); /* v1.39 PATLA sleek saanp (Amir: bohat motay) */
+var SMALL_PROFILE = radiusProfile([[0,0.095],[0.08,0.135],[0.3,0.155],[0.55,0.14],[0.78,0.095],[0.92,0.05],[1,0.012]]); /* v1.39 PATLA sleek: aadhi se kam width, natural taper */
 SNAKES.forEach(function(def, si){
   var curve = def.pts ? bigSnakeCurve(def.pts) : snakeCurve(def.head, def.tail, si * 1.7 + 0.6);
   var grp = new THREE.Group(); scene.add(grp);
   var tex = scaleTexture(def);
-  var bodyMat = new THREE.MeshStandardMaterial({ map:tex, bumpMap:tex, bumpScale:0.6, roughness:0.16, metalness:0.05, emissive:new THREE.Color(def.dark), emissiveIntensity:0.28 }); /* v1.38 chamakti asal skin */
-  var body = snakeTube(curve, def.big ? BIG_PROFILE : SMALL_PROFILE, bodyMat, def.big ? 60 : 26);
+  var bodyMat = new THREE.MeshStandardMaterial({ map:tex, bumpMap:tex, bumpScale:0.35, roughness:0.16, metalness:0.05, emissive:new THREE.Color(def.dark), emissiveIntensity:0.28 }); /* v1.38 chamakti asal skin */
+  var body = snakeTube(curve, def.big ? BIG_PROFILE : SMALL_PROFILE, bodyMat, def.big ? 80 : 40);
   body.castShadow = true; body.receiveShadow = true;
   grp.add(body);
   /* v1.31 real slither: keep base vertices + per-vertex perpendicular
@@ -2709,7 +2709,7 @@ SNAKES.forEach(function(def, si){
   var basePos = new Float32Array(bPos.array);
   var perpArr = new Float32Array(bPos.count * 2);
   var uArr = new Float32Array(bPos.count);
-  var uvRep = def.big ? 60 : 26;
+  var uvRep = def.big ? 80 : 40;
   for (var vi=0; vi<bPos.count; vi++){
     var uu = Math.min(1, Math.max(0, bUv.getX(vi) / uvRep));
     uArr[vi] = uu;
@@ -2720,7 +2720,7 @@ SNAKES.forEach(function(def, si){
   var headMat = new THREE.MeshStandardMaterial({ map:tex, bumpMap:tex, bumpScale:0.4, roughness:0.18, metalness:0.05 }); /* v1.38 asal sar: scales wali skin */
   var lightMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(def.light) });
   var headGrp = new THREE.Group();
-  var hs = def.big ? 1.85 : 1.9; /* v1.36 bara sar, ankhen/fangs saaf */
+  var hs = def.big ? 0.78 : 0.8; /* v1.39 chhota natural sar, patli body ke saath */
   headGrp.scale.set(hs, hs, hs);
   var skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 20), headMat);
   skull.scale.set(0.92, 0.62, 1.45); skull.castShadow = true; /* lamba asal sar */
@@ -4948,7 +4948,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.38", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.39", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
@@ -5150,7 +5150,7 @@ function animateSnakes(t){
       for (var vi=0; vi<pa.count; vi++){
         var uu = so.uArr[vi];
         var env = Math.sin(uu * Math.PI);
-        var off = Math.sin(uu * 13 - t * 4.2 + so.phase * 3) * 0.085 * env * amp;
+        var off = Math.sin(uu * 13 - t * 4.2 + so.phase * 3) * 0.05 * env * amp;
         arr[vi*3]   = bp[vi*3]   + so.perpArr[vi*2] * off;
         arr[vi*3+1] = bp[vi*3+1] + Math.sin(uu * 13 - t * 4.2 + so.phase * 3 + 1.2) * 0.03 * env * amp;
         arr[vi*3+2] = bp[vi*3+2] + so.perpArr[vi*2+1] * off;
@@ -5158,7 +5158,7 @@ function animateSnakes(t){
       pa.needsUpdate = true;
     }
     var hp = so.headPos, ht = so.headTan;
-    so.headGrp.position.set(hp.x + Math.sin(t * 2.6 + so.phase) * 0.045 * amp, hp.y + 0.15 + Math.sin(t * 3.1 + so.phase) * 0.045 * amp, hp.z + Math.cos(t * 2.2 + so.phase) * 0.04 * amp);
+    so.headGrp.position.set(hp.x + Math.sin(t * 2.6 + so.phase) * 0.03 * amp, hp.y + 0.06 + Math.sin(t * 3.1 + so.phase) * 0.045 * amp, hp.z + Math.cos(t * 2.2 + so.phase) * 0.04 * amp);
     var yaw = Math.atan2(-ht.x, -ht.z) + Math.sin(t * 1.5 + so.phase) * 0.38 * amp;
     /* head held up, snout tilted to the sky like the Design 8 artwork */
     so.headGrp.rotation.set(-0.16 + Math.sin(t * 1.9 + so.phase) * 0.06 * amp, yaw, 0);
