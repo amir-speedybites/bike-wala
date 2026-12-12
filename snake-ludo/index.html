@@ -1481,7 +1481,7 @@
       body:not(.in-game) .wrap{ padding:0 !important; max-width:none !important; }
       body:not(.in-game) #lobby{ position:fixed; inset:0; margin:0 !important; padding:0 !important;
         z-index:45; background:#063a56; }
-      #lobby > *:not(#d13stage){ display:none !important; }
+      #lobby > *:not(#d13stage):not(.cardopen){ display:none !important; } /* v1.32 offline card gayab fix */
       #lobby > .cardopen{ display:block !important; position:fixed; left:12px; right:12px;
         top:50%; transform:translateY(-50%); z-index:88; max-height:88dvh; overflow-y:auto;
         border-radius:24px; }
@@ -1809,7 +1809,7 @@
             <button type="button" data-n="3">3 Players</button>
             <button type="button" data-n="4" class="sel">4 Players</button>
           </div>
-          <div class="offbtnrow"><button class="bigbtn local" id="localBtn" type="button">▶ Play vs Computer · 4 Players</button><button class="teambtn" id="teamLocalBtn" type="button">👥 Team Up 2v2</button></div>
+          <div class="offbtnrow"><button class="bigbtn local" id="localBtn" type="button">▶ Vs Computer · 4 Players</button><button class="teambtn" id="teamLocalBtn" type="button">👥 Team Up 2v2</button></div>
         </div>
 
         <div class="roomcard" id="roomCard">
@@ -2415,7 +2415,7 @@ var trim = new THREE.Mesh(
 trim.position.y = -0.06; boardGroup.add(trim);
 
 var sideMat = new THREE.MeshStandardMaterial({ color:0x0a2e3a, roughness:0.6 });
-var plateGeo = new THREE.PlaneGeometry(0.82, 0.56);
+var plateGeo = new THREE.PlaneGeometry(0.96, 0.66);
 for (var n=1; n<=100; n++){
   var gw = squareWorld(n), gg = squareGrid(n);
   var ci = (gg.col + gg.row) % 2; /* pink/white checkerboard */
@@ -4802,7 +4802,7 @@ if (offModeRow) offModeRow.addEventListener("click", function(e){
   document.getElementById("offModeNote").textContent = offMode === "computer"
     ? "You play alone — Computer rolls its own dice and moves its token."
     : "2, 3 or 4 friends take turns on this phone.";
-  document.getElementById("localBtn").textContent = (offMode==="computer" ? "▶ Play vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
+  document.getElementById("localBtn").textContent = (offMode==="computer" ? ▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
   audio();
 });
 /* Offline player-count picker: 2, 3 or 4 players. The choice sets how
@@ -4816,7 +4816,7 @@ pcountRow.addEventListener("click", function(e){
   playerCount = parseInt(b.getAttribute("data-n"), 10) || 4;
   var btns = pcountRow.querySelectorAll("button");
   for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i] === b);
-  document.getElementById("localBtn").textContent = (offMode==="computer" ? "▶ Play vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
+  document.getElementById("localBtn").textContent = (offMode==="computer" ? ▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
   audio();
 });
 /* Restore a saved Facebook account on load — Firebase Auth keeps the
@@ -5773,10 +5773,12 @@ requestAnimationFrame(function(){ animate(); });
 
   renderWallet(); syncProfile(); setInterval(syncProfile,1200);
   applyDiceSkin();
+  var welcomeClaimed=false;
   if(welcomePending){
-    setTimeout(function(){ var w=$('welcomePop'); if(w)w.classList.remove('hidden'); }, 2300);
+    setTimeout(function(){ if(welcomeClaimed)return; var w=$('welcomePop'); if(w)w.classList.remove('hidden'); }, 2300);
   }
   on('welcomeClaim',function(){
+    welcomeClaimed=true;
     var w=$('welcomePop'); if(w)w.classList.add('hidden');
     vibrate([50,70,50]); toast('🎁 Welcome Bonus added — 10,000 coins and 50 gems!');
     renderWallet();
