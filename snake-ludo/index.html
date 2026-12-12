@@ -716,6 +716,22 @@
         box-shadow:0 8px 14px rgba(0,0,0,.45); }
       @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(-7deg); } 50%{ transform:translateY(-11px) rotate(6deg); } }
       .lobby > *:not(.deco){ position:relative; z-index:1; }
+
+      /* --- download app banner --- */
+      .downloadapp{flex:none;display:flex;align-items:center;gap:12px;margin:8px 0 2px;padding:10px 14px;
+        border-radius:20px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
+        background:linear-gradient(120deg,#00a651,#007a33 55%,#005c26);
+        border:2.5px solid rgba(255,201,60,.85);
+        box-shadow:0 10px 22px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.35);}
+      .downloadapp:active{transform:scale(.98);}
+      .downloadapp .dic{font-size:1.5rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));}
+      .downloadapp .dtxt{flex:1;text-align:left;}
+      .downloadapp .dtxt b{display:block;font-family:"Fredoka",sans-serif;font-size:1.1rem;letter-spacing:.3px;
+        text-shadow:0 2px 6px rgba(0,0,0,.45);}
+      .downloadapp .dtxt span{display:block;font-size:.72rem;font-weight:700;color:#d9ffe6;margin-top:2px;}
+      .downloadapp .dgo{font-family:"Fredoka",sans-serif;font-weight:700;background:#ffc93c;color:#5b2d00;
+        padding:7px 10px;border-radius:999px;font-size:.95rem;box-shadow:0 5px 12px rgba(0,0,0,.4);white-space:nowrap;}
+
       /* --- bottom nav --- */
       .bottomnav{ position:fixed; left:0; right:0; bottom:0; z-index:55; display:grid; grid-template-columns:repeat(5,1fr);
         padding:6px 6px calc(6px + env(safe-area-inset-bottom));
@@ -1387,6 +1403,12 @@
           <div class="streakline" id="streakLine" aria-label="Daily reward streak"></div>
           <button class="sidechip" id="winsBtn" type="button"><span class="sic">🏆</span><span id="winsLbl">Wins: 0</span></button>
         </div>
+
+
+        <a class="downloadapp" href="SnakeLudo.apk" download aria-label="Download the Snake Ludo Android app">
+          <span class="dic">📲</span>
+          <span class="dtxt"><b>⬇ Download App</b><span>Free Android app · Install from Downloads</span></span>
+        </a>
 
         <div class="bannercarousel" id="bannerCarousel" aria-label="Offers">
           <button class="banner b1" type="button" data-go="daily"><b>Daily +5,000 Coins</b><span>Claim free coins and gems every day</span><i>🎁</i></button>
@@ -5378,3 +5400,4 @@ requestAnimationFrame(function(){ animate(); });
 </script>
 </body>
 </html>
+                             
