@@ -1669,6 +1669,32 @@
       .beachbird{ position:absolute; left:0; pointer-events:none; animation:jfly linear infinite; }
       .beachbird svg{ display:block; animation:jflap .5s ease-in-out infinite alternate; }
 </style>
+
+<style id="v134css">
+/* v1.34 Amir screenshot fixes */
+body:not(.online-mode) #shareBar{display:none !important;}
+body.in-game #gameUI{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 30px);}
+body.in-game .roomline{display:flex;align-items:center;gap:8px;}
+body.in-game .roomline .rl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.in-game #leaveBtn{flex:none;margin-left:auto;}
+body.in-game .diceread{display:none !important;}
+body:not(.online-mode) .quickrow,body:not(.online-mode) .quickmsgs{display:none !important;}
+body.in-game .controls{justify-content:center;margin-top:2px;}
+body.in-game .chiprow{padding:4px 4px 2px;}
+body.in-game .chiprow-bottom{padding-top:4px;}
+body.in-game .side{min-height:54px;gap:7px;}
+body.in-game .chip{width:112px;min-height:46px;border-width:2.5px;}
+body.in-game .chip .sq{font-size:.92rem;}
+body.in-game .chip .nm{font-size:.72rem;color:#d9f99d;}
+body.in-game .pdice{width:54px;height:54px;min-height:54px;border-radius:15px;border-width:3px;
+ background:linear-gradient(145deg,#ffffff 0%,#eef2f7 55%,#cbd5e1 100%);
+ box-shadow:inset 0 3px 5px rgba(255,255,255,.95),inset 0 -5px 8px rgba(15,23,42,.28),0 7px 16px rgba(0,0,0,.5);}
+body.in-game .pdice svg{width:42px;height:42px;}
+body.in-game .status{padding:5px 8px !important;font-size:.95rem;}
+body.in-game .stage{border-radius:14px;}
+body.in-game #welcomePop{display:none !important;}
+body.in-game .pdice{opacity:.92;filter:none;}
+</style>
 </head>
   <body>
     <div id="splash" aria-hidden="true">
@@ -2135,11 +2161,11 @@ var PLAYERS = [
 ];
 var COLOR_SLOT = { green:0, red:1, blue:2, yellow:3 };
 var SNAKES = [ /* v1.32 Board 08 saanp: gehra hara glossy, sab yahi look */
-  { head:99, tail:54, name:"Green serpent",   base:"#1d7a2e", dark:"#0a3d16", light:"#5fc46a" },
-  { head:87, tail:49, name:"Emerald serpent", base:"#0f7a5c", dark:"#063d2e", light:"#3fc49a" },
-  { head:70, tail:26, name:"Forest serpent",  base:"#2e8b1e", dark:"#14450c", light:"#7ed957" },
-  { head:56, tail:18, name:"Teal serpent",    base:"#0e7a6e", dark:"#063f38", light:"#45c4b0" },
-  { head:43, tail:5,  name:"Jungle serpent",  base:"#3d8b1d", dark:"#1d450c", light:"#8fd957" }
+  { head:99, tail:54, name:"Green serpent",   base:"#0f6b24", dark:"#052e10", light:"#3fae4e" },
+  { head:87, tail:49, name:"Emerald serpent", base:"#046a4e", dark:"#03382a", light:"#25a37e" },
+  { head:70, tail:26, name:"Forest serpent",  base:"#1c7a10", dark:"#0b3d05", light:"#55c93a" },
+  { head:56, tail:18, name:"Teal serpent",    base:"#056a5e", dark:"#03332e", light:"#2aa894" },
+  { head:43, tail:5,  name:"Jungle serpent",  base:"#2a7a0e", dark:"#123d04", light:"#6bc93a" }
 ];
 var LADDERS = [
   { from:6, to:25, color:0x8a4d12 }, { from:11, to:40, color:0x9c5a10 }, { from:17, to:69, color:0x7c3f08 },
@@ -2184,7 +2210,7 @@ function squareGrid(n){
    sitting as a small square. Everything placed from squareWorld —
    tiles, snakes, ladders, tokens, the START strip — follows the
    stretch automatically. */
-var BOARD_STRETCH = 1.8; /* v1.32 board BIG zoom, medium nahi */
+var BOARD_STRETCH = 1.58; /* v1.32 board BIG zoom, medium nahi */
 function squareWorld(n){
   var g = squareGrid(n);
   return { x: g.col - 4.5, z: (4.5 - g.row) * BOARD_STRETCH };
@@ -2624,12 +2650,12 @@ function snakeCurve(headSq, tailSq, seed){
 }
 var snakeObjs = [];
 var BIG_PROFILE = radiusProfile([[0,0.27],[0.07,0.345],[0.3,0.368],[0.55,0.345],[0.8,0.235],[0.93,0.125],[1,0.035]]);
-var SMALL_PROFILE = radiusProfile([[0,0.24],[0.18,0.315],[0.6,0.29],[0.85,0.16],[1,0.04]]); /* v1.32 Board 08 mote saanp */
+var SMALL_PROFILE = radiusProfile([[0,0.30],[0.18,0.40],[0.6,0.37],[0.85,0.20],[1,0.05]]); /* v1.32 Board 08 mote saanp */
 SNAKES.forEach(function(def, si){
   var curve = def.pts ? bigSnakeCurve(def.pts) : snakeCurve(def.head, def.tail, si * 1.7 + 0.6);
   var grp = new THREE.Group(); scene.add(grp);
   var tex = scaleTexture(def);
-  var bodyMat = new THREE.MeshStandardMaterial({ map:tex, roughness:0.22, metalness:0.08 });
+  var bodyMat = new THREE.MeshStandardMaterial({ map:tex, roughness:0.22, metalness:0.08, emissive:new THREE.Color(def.dark), emissiveIntensity:0.55 });
   var body = snakeTube(curve, def.big ? BIG_PROFILE : SMALL_PROFILE, bodyMat, def.big ? 60 : 26);
   body.castShadow = true; body.receiveShadow = true;
   grp.add(body);
@@ -2648,12 +2674,12 @@ SNAKES.forEach(function(def, si){
     var pl = Math.sqrt(tg.x*tg.x + tg.z*tg.z) || 1;
     perpArr[vi*2] = -tg.z / pl; perpArr[vi*2+1] = tg.x / pl;
   }
-  var headMat = new THREE.MeshStandardMaterial({ color:new THREE.Color(def.base), roughness:0.28, metalness:0.05 });
-  var lightMat = new THREE.MeshStandardMaterial({ color:new THREE.Color(def.light), roughness:0.4 });
+  var headMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(def.base) }); /* v1.34 exact deep head, light wash nahi */
+  var lightMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(def.light) });
   var headGrp = new THREE.Group();
-  var hs = def.big ? 1.35 : 1.22;
+  var hs = def.big ? 1.6 : 1.62;
   headGrp.scale.set(hs, hs, hs);
-  var skull = new THREE.Mesh(new THREE.SphereGeometry(0.31, 22, 18), headMat);
+  var skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), headMat);
   skull.scale.set(1.02, 0.72, 1.3); skull.castShadow = true;
   headGrp.add(skull);
   var jaw = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 12), lightMat);
@@ -2663,14 +2689,14 @@ SNAKES.forEach(function(def, si){
   [-1, 1].forEach(function(side){
     var eyeGrp = new THREE.Group();
     /* Design 8 eye: golden-yellow ball with a black slit pupil, on top of the head */
-    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), new THREE.MeshStandardMaterial({ color:0xffc21f, roughness:0.22 }));
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.18 }));
     ball.scale.set(1, 1.05, 0.82);
-    var slit = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshStandardMaterial({ color:0x14100a, roughness:0.3 }));
-    slit.scale.set(0.32, 1.05, 0.55); slit.position.set(0, 0.012, 0.052);
+    var slit = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshStandardMaterial({ color:0x14100a, roughness:0.3 }));
+    slit.scale.set(0.55, 1.05, 0.6); slit.position.set(0, 0.03, 0.09);
     var brow = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 8), headMat);
     brow.scale.set(1.05, 0.42, 1); brow.position.set(0, 0.052, -0.012);
     eyeGrp.add(ball); eyeGrp.add(slit); eyeGrp.add(brow);
-    eyeGrp.position.set(side * 0.16, 0.24, 0.14);
+    eyeGrp.position.set(side * 0.17, 0.27, 0.15);
     headGrp.add(eyeGrp); eyes.push(eyeGrp);
     var nostril = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshStandardMaterial({ color:0x222222 }));
     nostril.position.set(side * 0.07, 0.06, 0.385); headGrp.add(nostril);
@@ -2684,7 +2710,7 @@ SNAKES.forEach(function(def, si){
     fork.position.set(side * 0.036, 0, 0.285); fork.rotation.y = side * 0.5;
     tongueGrp.add(fork);
   });
-  [-1,1].forEach(function(side){ var fang=new THREE.Mesh(new THREE.ConeGeometry(0.028,0.13,8), new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.3})); fang.rotation.x=Math.PI; fang.position.set(side*0.13,-0.13,0.33); headGrp.add(fang); });
+  [-1,1].forEach(function(side){ var fang=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.19,8), new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.3})); fang.rotation.x=Math.PI; fang.position.set(side*0.14,-0.16,0.36); headGrp.add(fang); });
   tongueGrp.position.set(0, -0.03, 0.39);
   headGrp.add(tongueGrp);
   grp.add(headGrp);
@@ -2721,7 +2747,7 @@ PLAYERS.forEach(function(p, i){
      and the grp rotation/scale resets elsewhere never undo the tilt. */
   var pawnGroup = new THREE.Group();
   pawnGroup.rotation.x = -0.85;
-  pawnGroup.scale.set(0.76, 0.76, 0.76); /* v1.26: goti thori choti, khane ke andar poori aye */
+  pawnGroup.scale.set(0.92, 0.92, 0.92); /* v1.26: goti thori choti, khane ke andar poori aye */
   grp.add(pawnGroup);
   var profile = [
     [0.01,0], [0.38,0], [0.43,0.04], [0.43,0.11], [0.37,0.17], [0.25,0.23],
@@ -2775,14 +2801,14 @@ PLAYERS.forEach(function(p, i){
    with no distortion and no cropped squares. The board is stretched
    tall (BOARD_STRETCH), so the view height covers the stretched
    board: tiles span z -8.0..8.0 and the START strip reaches z 8.65. */
-var VIEW_CZ = 0.17;
+var VIEW_CZ = 0.28;
 function fitCamera(){
   var w = canvas.clientWidth || canvas.parentElement.clientWidth;
   var h = canvas.clientHeight || w;
   if (!w || !h) return; /* canvas hidden (lobby) — fitted again when the game opens */
   renderer.setSize(w, h, false);
   var aspect = w / h;
-  var needW = 10.02, needH = 19.15; /* world units the stretched board + strip occupy — width tight so the board fills the screen width; height covers the full stretched board plus the START strip (z=8.65) with a small margin */
+  var needW = 10.35, needH = 17.05; /* world units the stretched board + strip occupy — width tight so the board fills the screen width; height covers the full stretched board plus the START strip (z=8.65) with a small margin */
   var viewH = Math.max(needH, needW / aspect);
   var viewW = viewH * aspect;
   if (viewW < needW){ viewW = needW; viewH = viewW / aspect; }
@@ -3177,7 +3203,8 @@ function startLocal(team){
   if (window.SL && SL.spendOffline && !SL.spendOffline(team ? 4 : playerCount)) return;
   teamMode = !!team; vsComputer = !team && offMode === "computer";
   if (teamMode) playerCount = 4;
-  mode = "local";
+  mode = "local"; roomCode = null; /* v1.34 offline mein room code/share panel kabhi nahi */
+  var sb=document.getElementById("shareBar"); if(sb) sb.classList.add("hidden");
   positions = [0,0,0,0]; dispPos = [0,0,0,0]; current = 0; busy = false; pendingTap = null; statusLock = false; gameOver = false; lastRoll = 0; turnSeq++;
   clearLobbyOverlays();
   document.getElementById("lobby").classList.add("hidden");
@@ -5785,7 +5812,7 @@ requestAnimationFrame(function(){ animate(); });
   applyDiceSkin();
   var welcomeClaimed=false;
   if(welcomePending){
-    setTimeout(function(){ if(welcomeClaimed)return; var w=$('welcomePop'); if(w)w.classList.remove('hidden'); }, 2300);
+    setTimeout(function(){ if(welcomeClaimed||document.body.classList.contains('in-game'))return; var w=$('welcomePop'); if(w)w.classList.remove('hidden'); }, 2300);
   }
   on('welcomeClaim',function(){
     welcomeClaimed=true;
