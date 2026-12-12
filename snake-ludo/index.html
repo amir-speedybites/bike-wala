@@ -3165,12 +3165,21 @@ function setInGame(on){
   document.body.classList.toggle("in-game", !!on);
   if (!on) closeChatPanel();
 }
+function clearLobbyOverlays(){
+  /* v1.33: game start par lobby card + dim backdrop lazmi band —
+     warna board ke uper dim layer atki rehti thi */
+  document.querySelectorAll(".cardopen").forEach(function(e){ e.classList.remove("cardopen"); });
+  var bd=document.getElementById("d13backdrop"); if(bd) bd.classList.remove("show");
+  var wp=document.getElementById("welcomePop"); if(wp) wp.classList.add("hidden");
+  var ts=document.getElementById("tableSheet"); if(ts) ts.classList.add("hidden");
+}
 function startLocal(team){
   if (window.SL && SL.spendOffline && !SL.spendOffline(team ? 4 : playerCount)) return;
   teamMode = !!team; vsComputer = !team && offMode === "computer";
   if (teamMode) playerCount = 4;
   mode = "local";
   positions = [0,0,0,0]; dispPos = [0,0,0,0]; current = 0; busy = false; pendingTap = null; statusLock = false; gameOver = false; lastRoll = 0; turnSeq++;
+  clearLobbyOverlays();
   document.getElementById("lobby").classList.add("hidden");
   document.getElementById("gameUI").classList.remove("hidden");
   setInGame(true);
@@ -3300,7 +3309,7 @@ var uid = null, roomCode = null, room = null, roomRef = null, roomHandler = null
 var lastSeenMoveAt = 0, enteredSyncDone = false, overlayShown = false;
 var animChain = Promise.resolve(), diceAnimPromise = null;
 var setupErrorEl = document.getElementById("setupError");
-function showError(t){ setupErrorEl.textContent = t; }
+function showError(t){ setupErrorEl.textContent = t; if(t && window.lobbyToast) window.lobbyToast(t); } /* v1.33 error saaf nazar aye, dim stuck nahi */
 function myPlayer(){ return (room && room.players && uid) ? room.players[uid] : null; }
 function sortedPlayers(){
   if (!room || !room.players) return [];
@@ -3816,6 +3825,7 @@ function joinRoom(){
 function enterOnlineRoom(){
   mode = "online"; gameOver = false; overlayShown = false; enteredSyncDone = false; lastSeenMoveAt = 0;
   positions = [0,0,0,0]; dispPos = [0,0,0,0];
+  clearLobbyOverlays();
   document.getElementById("lobby").classList.add("hidden");
   document.getElementById("gameUI").classList.remove("hidden");
   setInGame(true);
@@ -4802,7 +4812,7 @@ if (offModeRow) offModeRow.addEventListener("click", function(e){
   document.getElementById("offModeNote").textContent = offMode === "computer"
     ? "You play alone — Computer rolls its own dice and moves its token."
     : "2, 3 or 4 friends take turns on this phone.";
-  document.getElementById("localBtn").textContent = (offMode==="computer" ? ▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
+  document.getElementById("localBtn").textContent = (offMode==="computer" ? "▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
   audio();
 });
 /* Offline player-count picker: 2, 3 or 4 players. The choice sets how
@@ -4816,7 +4826,7 @@ pcountRow.addEventListener("click", function(e){
   playerCount = parseInt(b.getAttribute("data-n"), 10) || 4;
   var btns = pcountRow.querySelectorAll("button");
   for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i] === b);
-  document.getElementById("localBtn").textContent = (offMode==="computer" ? ▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
+  document.getElementById("localBtn").textContent = (offMode==="computer" ? "▶ Vs Computer · " : "▶ Offline Friends · ") + playerCount + " Players";
   audio();
 });
 /* Restore a saved Facebook account on load — Firebase Auth keeps the
@@ -4862,7 +4872,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.25", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.33", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
