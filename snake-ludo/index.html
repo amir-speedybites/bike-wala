@@ -1772,17 +1772,17 @@ var FACEBOOK_APP_ID = "PASTE_FACEBOOK_APP_ID";
 /* ---------------- Game data ---------------- */
 /* Token colours are chosen to stand OUT on every vivid tile: the
    colorName keys stay green/red/blue/yellow (online rooms match
-   players by those names), but the VISUAL colours are near-black,
-   white, deep navy and deep maroon — none of them blends into a
+   players by those names), but the VISUAL colours are deep vivid green, red,
+   blue and purple (v1.26, Amir: full teez gehray rang) — none blends into a
    pink/blue/orange/green/purple/yellow square. Each player also
    carries an ink (text colour that reads on their colour) and a
    diceCss (dice border colour — dark for the white player, whose
    own colour would vanish on the white dice). */
 var PLAYERS = [
-  { name:"Player 1", colorName:"green",  color:0x14141a, css:"#14141a", ink:"#ffffff", diceCss:"#14141a" },
-  { name:"Player 2", colorName:"red",    color:0xffffff, css:"#ffffff", ink:"#17251b", diceCss:"#2b2b2b" },
-  { name:"Player 3", colorName:"blue",   color:0x0a2463, css:"#0a2463", ink:"#ffffff", diceCss:"#0a2463" },
-  { name:"Player 4", colorName:"yellow", color:0x7a0a12, css:"#7a0a12", ink:"#ffffff", diceCss:"#7a0a12" }
+  { name:"Player 1", colorName:"green",  color:0x007a33, css:"#007a33", ink:"#ffffff", diceCss:"#007a33" },
+  { name:"Player 2", colorName:"red",    color:0xd40000, css:"#d40000", ink:"#ffffff", diceCss:"#d40000" },
+  { name:"Player 3", colorName:"blue",   color:0x0033cc, css:"#0033cc", ink:"#ffffff", diceCss:"#0033cc" },
+  { name:"Player 4", colorName:"yellow", color:0x6a00c9, css:"#6a00c9", ink:"#ffffff", diceCss:"#6a00c9" }
 ];
 var COLOR_SLOT = { green:0, red:1, blue:2, yellow:3 };
 var SNAKES = [
@@ -1805,7 +1805,7 @@ LADDERS.forEach(function(l){ ladderMap[l.from] = l.to; });
    artwork. No dull or faded pastels. The big WHITE bold numbers on
    top carry a thick dark outline, so they read clearly on every
    vivid colour. */
-var TILE_COLORS = ["#f72585", "#1e88e5", "#fb8c00", "#26a541", "#8e24d6", "#ffb300"];
+var TILE_COLORS = ["#d9006c", "#0057d9", "#e85d00", "#008f2f", "#6a00c9", "#e69c00"];
 
 /* ---------------- Shared state ---------------- */
 var mode = null;              /* 'local' | 'online' */
@@ -1977,9 +1977,9 @@ function tileTexture(num, colorCss){
   g.scale(2, 2);
   g.fillStyle = colorCss; g.fillRect(0,0,256,256);
   var grad = g.createLinearGradient(0,0,256,256);
-  grad.addColorStop(0,"rgba(255,255,255,.28)"); grad.addColorStop(0.5,"rgba(255,255,255,0)"); grad.addColorStop(1,"rgba(90,40,120,.07)");
+  grad.addColorStop(0,"rgba(255,255,255,.10)"); grad.addColorStop(0.5,"rgba(255,255,255,0)"); grad.addColorStop(1,"rgba(0,0,0,.16)");
   g.fillStyle = grad; g.fillRect(0,0,256,256);
-  g.strokeStyle = "rgba(90,50,130,.35)"; g.lineWidth = 8; g.strokeRect(4,4,248,248);
+  g.strokeStyle = "rgba(0,0,0,.38)"; g.lineWidth = 8; g.strokeRect(4,4,248,248);
   var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = MAX_ANISO;
   tileTexCache[colorCss] = t;
   return t;
@@ -2056,7 +2056,7 @@ var plateGeo = new THREE.PlaneGeometry(0.72, 0.495);
 for (var n=1; n<=100; n++){
   var gw = squareWorld(n), gg = squareGrid(n);
   var ci = (gg.col + gg.row*4) % 6;
-  var topMat = new THREE.MeshStandardMaterial({ map:tileTexture(n, TILE_COLORS[ci]), roughness:0.55 });
+  var topMat = new THREE.MeshStandardMaterial({ map:tileTexture(n, TILE_COLORS[ci]), roughness:0.42 });
   var tile = new THREE.Mesh(new THREE.BoxGeometry(0.99, TILE_TOP, 0.99 * BOARD_STRETCH), [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
   tile.position.set(gw.x, TILE_TOP/2, gw.z);
   tile.receiveShadow = true;
@@ -2078,7 +2078,7 @@ for (var n=1; n<=100; n++){
   boardGroup.add(plate);
 }
 PLAYERS.forEach(function(p, i){
-  var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.05, 28),
+  var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.05, 28),
     new THREE.MeshStandardMaterial({ color:p.color, roughness:0.5 }));
   pad.position.set(-1.95 + i*1.3, 0.03, 5.22 * BOARD_STRETCH); pad.receiveShadow = true;
   boardGroup.add(pad);
@@ -2323,7 +2323,7 @@ function snakeObjAt(headSq){
    back so its head rises toward the top of the screen; these final
    world offsets (no BOARD_STRETCH multiply) keep every pawn inside
    its own square without its head covering the number. */
-var TOKEN_OFF = [ [0.28,0.42], [-0.28,0.42], [0.28,-0.02], [-0.28,-0.02] ];
+var TOKEN_OFF = [ [0.17,0.36], [-0.17,0.36], [0.17,-0.04], [-0.17,-0.04] ];
 function tokenHome(i){ return { x:-1.95 + i*1.3, y:0.06, z:5.22 * BOARD_STRETCH }; }
 function tokenPosFor(sq, playerIdx){
   if (sq <= 0){ var h = tokenHome(playerIdx); return new THREE.Vector3(h.x, h.y, h.z); }
@@ -2342,6 +2342,7 @@ PLAYERS.forEach(function(p, i){
      and the grp rotation/scale resets elsewhere never undo the tilt. */
   var pawnGroup = new THREE.Group();
   pawnGroup.rotation.x = -0.85;
+  pawnGroup.scale.set(0.76, 0.76, 0.76); /* v1.26: goti thori choti, khane ke andar poori aye */
   grp.add(pawnGroup);
   var profile = [
     [0.01,0], [0.38,0], [0.43,0.04], [0.43,0.11], [0.37,0.17], [0.25,0.23],
@@ -2355,21 +2356,21 @@ PLAYERS.forEach(function(p, i){
      Player 2's white pawn so it still shows. No number badge — a
      Ludo goti is identified by its colour. */
   var collarMat = new THREE.MeshStandardMaterial({
-    color: i === 1 ? 0x2b2b2b : 0xffffff, roughness:0.18, metalness:0.05 });
+    color: 0xffffff, roughness:0.18, metalness:0.05 });
   var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.07, 30), collarMat);
   collar.position.y = 0.585; collar.castShadow = true; pawnGroup.add(collar);
   /* High-contrast halo under every token: a flat white ring with a
      dark outer ring, so the goti pops instantly on ANY tile colour —
      pink, blue, orange, green, purple or yellow alike. */
-  var haloW = new THREE.Mesh(new THREE.RingGeometry(0.50, 0.60, 40),
+  var haloW = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.44, 40),
     new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.95, side:THREE.DoubleSide }));
   haloW.rotation.x = -Math.PI/2; haloW.position.y = 0.02;
   grp.add(haloW);
-  var haloD = new THREE.Mesh(new THREE.RingGeometry(0.60, 0.68, 40),
+  var haloD = new THREE.Mesh(new THREE.RingGeometry(0.44, 0.50, 40),
     new THREE.MeshBasicMaterial({ color:0x14141a, transparent:true, opacity:0.9, side:THREE.DoubleSide }));
   haloD.rotation.x = -Math.PI/2; haloD.position.y = 0.015;
   grp.add(haloD);
-  var ring = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.68, 34),
+  var ring = new THREE.Mesh(new THREE.RingGeometry(0.38, 0.52, 34),
     new THREE.MeshBasicMaterial({ color:0xffc93c, transparent:true, opacity:0.9, side:THREE.DoubleSide }));
   ring.rotation.x = -Math.PI/2; ring.position.y = 0.04;
   grp.add(ring);
@@ -2674,13 +2675,61 @@ function renderChipsForMode(){
   if (mode === "local"){
     buildChips(PLAYERS.slice(0, playerCount).map(function(p, i){
       var nm = teamMode ? ((teamOfSlot(i)===0?"A · ":"B · ") + (i===0?"You":(i===3?"Partner":"Bot "+i))) : p.name;
-      return { name:nm, css:p.css, ink:p.ink, diceCss:p.diceCss, initial:(i === 0 && window.SL ? SL.avatar : String(i + 1)), photo:"", posText:posText(positions[i]), active:(i === current && !gameOver), diceLive:(i === current && !gameOver && (!teamMode || i===0)), won:(positions[i] === 100), empty:false, slot:i, corner:cornerFor(i, playerCount), diceHidden:false };
+      return { name:nm, css:p.css, ink:p.ink, diceCss:p.diceCss, initial:(i === 0 && window.SL ? SL.avatar : String(i + 1)), photo:"", posText:posText(positions[i]), active:(i === current && !gameOver), diceLive:(i === current && !gameOver && !pendingTap && (!teamMode || i===0)), won:(positions[i] === 100), empty:false, slot:i, corner:cornerFor(i, playerCount), diceHidden:false };
     }));
   } else if (mode === "online"){ renderOnlineChips(); }
 }
 function setRing(slot){
   tokens.forEach(function(tk, i){ tk.ring.visible = (i === slot); });
 }
+/* ============================================================
+   TAP-TO-MOVE (v1.26, Amir: "giti khud na chalay, click karni
+   paray phir chalay") — after a human rolls, the token does NOT
+   move by itself. It glows/pulses and waits; the player taps
+   their own token, then it moves. Bots move after a short
+   delay. If the 15s turn timer runs out with no tap, the token
+   auto-moves so the game never stalls. Online, the move is
+   only sent to Firebase after the tap.
+   ============================================================ */
+var pendingTap = null;
+function waitForTokenTap(slot, value, label){
+  return new Promise(function(resolve){
+    pendingTap = { slot:slot, value:value, resolve:resolve };
+    busy = false; statusLock = true;
+    setRing(slot);
+    var key = currentTurnKey();
+    if (key){ timerState.key = key; timerState.deadline = Date.now() + TURN_SECONDS * 1000; }
+    if (mode === "local") refreshLocalUI(); else if (mode === "online") renderOnlineChips();
+    setRing(slot);
+    setStatus("👆 <b>" + label + "</b> rolled <b>" + value + "</b> — <b>Tap your token</b> to move!");
+  });
+}
+function confirmTokenTap(){
+  if (!pendingTap) return false;
+  var p = pendingTap; pendingTap = null;
+  statusLock = false; busy = true;
+  if (window.SL) SL.vibrate(20);
+  p.resolve();
+  return true;
+}
+canvas.addEventListener("pointerdown", function(ev){
+  if (!pendingTap) return;
+  var tk = tokens[pendingTap.slot]; if (!tk) return;
+  var rect = canvas.getBoundingClientRect();
+  var v = tk.grp.position.clone(); v.y += 0.35; v.project(camera);
+  var sx = rect.left + (v.x * 0.5 + 0.5) * rect.width;
+  var sy = rect.top + (-v.y * 0.5 + 0.5) * rect.height;
+  var dx = ev.clientX - sx, dy = ev.clientY - sy;
+  if (dx*dx + dy*dy <= 56*56){ confirmTokenTap(); }
+  else setStatus("👆 <b>Tap your glowing token</b> to move <b>" + pendingTap.value + "</b>!");
+});
+window.SnakeLudoTest = {
+  pendingSlot: function(){ return pendingTap ? pendingTap.slot : -1; },
+  tapToken: function(){ return confirmTokenTap(); },
+  state: function(){ return { mode:mode, current:current, positions:positions.slice(), busy:busy, teamMode:teamMode }; },
+  tokenScreen: function(slot){ var r=canvas.getBoundingClientRect(); var v=tokens[slot].grp.position.clone(); v.y+=0.35; v.project(camera);
+    return { x:r.left+(v.x*0.5+0.5)*r.width, y:r.top+(-v.y*0.5+0.5)*r.height }; }
+};
 
 /* ============================================================
    TURN TIMER — 15 seconds per turn, Ludo-Star style. The
@@ -2715,7 +2764,8 @@ function tickTimer(){
   timerSecEl.textContent = s + "s";
   if (!done && remain <= 0){
     timerState.key = key + ":done";
-    if (mode === "local") localRoll();
+    if (pendingTap) confirmTokenTap(); /* no tap in time — token auto-moves */
+    else if (mode === "local") localRoll();
     else if (mode === "online" && room.turnUid === uid) onlineRoll();
   }
 }
@@ -2741,7 +2791,7 @@ function startLocal(team){
   teamMode = !!team;
   if (teamMode) playerCount = 4;
   mode = "local";
-  positions = [0,0,0,0]; dispPos = [0,0,0,0]; current = 0; busy = false; gameOver = false; lastRoll = 0; turnSeq++;
+  positions = [0,0,0,0]; dispPos = [0,0,0,0]; current = 0; busy = false; pendingTap = null; statusLock = false; gameOver = false; lastRoll = 0; turnSeq++;
   document.getElementById("lobby").classList.add("hidden");
   document.getElementById("gameUI").classList.remove("hidden");
   setInGame(true);
@@ -2758,7 +2808,7 @@ function startLocal(team){
 }
 window.startTeamLocal = function(){ startLocal(true); };
 function localRoll(){
-  if (busy || gameOver || mode !== "local") return;
+  if (busy || pendingTap || gameOver || mode !== "local") return;
   if (window.SL) SL.vibrate(30);
   audio(); if (musicOn) startMusic();
   busy = true; turnStartedAt = performance.now(); refreshLocalUI();
@@ -2771,6 +2821,10 @@ function localRoll(){
     dicereadEl.textContent = value; dicereadEl.classList.add("show");
     setStatus("<b>" + p.name + "</b> rolled a <b>" + value + "</b>!");
     return wait(60);
+  }).then(function(){
+    var human = !teamMode || me === 0; /* team partner + bots auto-move */
+    if (human) return waitForTokenTap(me, value, p.name);
+    return wait(650);
   }).then(function(){
     var from = positions[me], landing = from + value, finalPos = from;
     if (landing <= 100){
@@ -3491,7 +3545,7 @@ function renderOnlineChips(){
       initial: p.avatar || (p.name || "P").trim().charAt(0).toUpperCase(), photo: p.photo || "",
       posText: posText(p.position || 0),
       active: (!room.winner && room.turnUid === p._uid),
-      diceLive: (!room.winner && roomStarted() && room.turnUid === uid && p._uid === uid),
+      diceLive: (!room.winner && roomStarted() && !pendingTap && room.turnUid === uid && p._uid === uid),
       won: (room.winner === p._uid), empty: false,
       mic: !!p.micOn, online: p.online !== false,
       slot: i, corner: cornerFor(i, 4), diceHidden: false
@@ -3549,7 +3603,7 @@ function renderRoomUI(){
   }
 }
 function onlineRoll(){
-  if (!room || busy || room.winner || room.turnUid !== uid) return;
+  if (!room || busy || pendingTap || room.winner || room.turnUid !== uid) return;
   if (!roomStarted()) return;
   if (Object.keys(room.players || {}).length < 2) return;
   if (window.SL) SL.vibrate(30);
@@ -3564,6 +3618,9 @@ function onlineRoll(){
   diceAnimPromise = animateCornerDice(mySlot, rollValue);
   var ref = roomRef;
   diceAnimPromise.then(function(){
+    dicereadEl.textContent = rollValue; dicereadEl.classList.add("show");
+    return waitForTokenTap(mySlot, rollValue, "You");
+  }).then(function(){
     return ref.transaction(function(cur){
       if (!cur || cur.winner || cur.turnUid !== uid) return cur;
       var players = cur.players || {}, p = players[uid];
@@ -3603,7 +3660,7 @@ function onlineRoll(){
     /* busy clears when the room update animates the move; safety timeout: */
     setTimeout(function(){ if (busy && mode === "online"){ busy = false; renderRoomUI(); } }, 6000);
   }).catch(function(e){
-    busy = false; diceAnimPromise = null;
+    busy = false; pendingTap = null; statusLock = false; diceAnimPromise = null;
     setStatus("Move failed: " + esc(e.message || e));
     renderRoomUI();
   });
@@ -3677,7 +3734,7 @@ function leaveGame(){
     room = null; roomRef = null; roomHandler = null; roomCode = null; updateShareBar();
     animChain = Promise.resolve();
   }
-  mode = null; teamMode = false; busy = false; gameOver = false; fastForward = false; flushTweens();
+  mode = null; teamMode = false; busy = false; pendingTap = null; statusLock = false; gameOver = false; fastForward = false; flushTweens();
   document.body.classList.remove("online-mode"); closeChatPanel();
   positions = [0,0,0,0]; dispPos = [0,0,0,0];
   overlay.classList.remove("show");
@@ -4653,9 +4710,10 @@ function animate(){
   animateSnakes(t);
   tokens.forEach(function(tk, i){
     if (tk.ring.visible){
-      var s = 1 + Math.sin(t * 5) * 0.10;
+      var waiting = pendingTap && pendingTap.slot === i;
+      var s = 1 + Math.sin(t * (waiting ? 7 : 5)) * (waiting ? 0.24 : 0.10);
       tk.ring.scale.set(s, s, 1);
-      tk.ring.material.opacity = 0.65 + Math.sin(t * 5) * 0.3;
+      tk.ring.material.opacity = waiting ? 0.95 : 0.65 + Math.sin(t * 5) * 0.3;
     }
   });
   renderer.render(scene, camera);
