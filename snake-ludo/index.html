@@ -2139,7 +2139,7 @@ body.in-game .roomline .rl{font-size:.86rem;}
    Local 4-player mode + Online rooms (Firebase, like the
    starter project). Five small serpents, each exactly 4 rows long,
    head up and tail down: snakes {99:54, 87:49, 70:26, 56:18, 43:5}
-   ladders {6:25, 11:40, 17:69, 46:90, 60:85, 63:81}
+   ladders {34:68 (3 rows), 21:80 + 9:51 (5 rows), 19:83 + 15:85 (7 rows)} — v1.40 Amir: 1 ladder 3 line, 2 ladder 5 line, 2 ladder 7 line, koi ladder dusri ke uper/cross nahi
    ============================================================ */
 
 /* Online rooms backend (Firebase project snake-ludo-69a9b).
@@ -2195,10 +2195,13 @@ var SNAKES = [ /* v1.32 Board 08 saanp: gehra hara glossy, sab yahi look */
   { head:56, tail:18, name:"Orange serpent",  base:"#ea580c", dark:"#431407", light:"#fdba74" },
   { head:43, tail:5,  name:"Magenta serpent", base:"#c026d3", dark:"#4a044e", light:"#f0abfc" }
 ];
-var LADDERS = [
-  { from:6, to:25, color:0x8a4d12 }, { from:11, to:40, color:0x9c5a10 }, { from:17, to:69, color:0x7c3f08 },
-  { from:46, to:90, color:0xa86a14 }, { from:60, to:85, color:0x8a4d12 }, { from:63, to:81, color:0x9c5a10 }
-]; /* v1.31 thick wooden/gold ladders */
+var LADDERS = [ /* v1.40 Amir order: kul 5 ladders — 1 chhoti 3 line (rows), 2 darmiyani 5 line, 2 lambi 7 line; har ladder apni alag lane mein, koi ladder dusri ko cross/overlap nahi karti */
+  { from:34, to:68, color:0x8a4d12 }, /* 3 rows: row4 -> row7, right-mid lane */
+  { from:21, to:80, color:0x9c5a10 }, /* 5 rows: row3 -> row8, far-left lane */
+  { from:9,  to:51, color:0x7c3f08 }, /* 5 rows: row1 -> row6, far-right lane */
+  { from:19, to:83, color:0xa86a14 }, /* 7 rows: row2 -> row9, left lane */
+  { from:15, to:85, color:0x8a4d12 }  /* 7 rows: row2 -> row9, centre lane */
+];
 var snakeMap = {}, ladderMap = {};
 SNAKES.forEach(function(s){ snakeMap[s.head] = s.tail; });
 LADDERS.forEach(function(l){ ladderMap[l.from] = l.to; });
@@ -2286,6 +2289,7 @@ function sfxDice(){ if(!sfxOn||!audio())return; for(var i=0;i<4;i++) noiseBurst(
 function sfxStep(){ if(!sfxOn||!audio())return; tone(520+Math.random()*80, 0.09, "sine", 0.16); }
 function sfxLadder(){ if(!sfxOn||!audio())return; var n=[523,659,784,1047]; for(var i=0;i<n.length;i++) tone(n[i],0.16,"triangle",0.2,i*0.09); }
 function sfxSnake(){ if(!sfxOn||!audio())return; tone(700,0.85,"sawtooth",0.10,0,140); noiseBurst(0.7,0.10,0.05,3200); tone(500,0.8,"sine",0.14,0.05,120); }
+function sfxKill(){ if(!sfxOn||!audio())return; tone(900,0.35,"sawtooth",0.16,0,180); noiseBurst(0.25,0.22,0.02,900); tone(160,0.4,"square",0.18,0.12,70); for(var i=0;i<5;i++) tone(1200-i*180,0.12,"triangle",0.14,0.05+i*0.07); }
 function sfxNo(){ if(!sfxOn||!audio())return; tone(220,0.18,"square",0.10); tone(185,0.24,"square",0.10,0.14); }
 function sfxWin(){ if(!sfxOn||!audio())return; var n=[523,659,784,1047,784,1047,1319]; for(var i=0;i<n.length;i++) tone(n[i],0.3,"triangle",0.22,i*0.14); for(var j=0;j<10;j++) noiseBurst(0.06,0.10,0.3+j*0.09,2500); }
 var MELODY = [523,587,659,784,659,587,523,587, 659,784,880,784,659,587,523,0,
@@ -2998,6 +3002,45 @@ function rideSnake(i, snakeObj){
     tk.position.copy(tokenPosFor(snakeObj.def.tail, i));
   });
 }
+/* v1.40 GOTI KILL (Amir order): agar goti dusray player ki goti walay
+   khanay par aye (snake/ladder ke baad final khanay par bhi) to dusri
+   goti kill ho kar wapas START par jati hai — spin/fly animation +
+   kill sound. Team Up mein team-mate ki goti kill NAHI hoti. */
+function slotLabel(i){
+  if (mode === "online" && room && room.players){
+    var found = null;
+    Object.keys(room.players).forEach(function(k){ if (COLOR_SLOT[room.players[k].color] === i) found = room.players[k].name; });
+    if (found) return esc(found);
+  }
+  return localName(i);
+}
+function killVictims(slot, finalPos){
+  if (finalPos < 1 || finalPos > 99) return Promise.resolve();
+  var isTeam = teamMode || (mode === "online" && room && room.team);
+  var victims = [];
+  for (var i = 0; i < 4; i++){
+    if (i === slot || positions[i] !== finalPos) continue;
+    if (isTeam && teamOfSlot(i) === teamOfSlot(slot)) continue; /* team-mate safe */
+    victims.push(i);
+  }
+  if (!victims.length) return Promise.resolve();
+  sfxKill();
+  if (window.SL) SL.vibrate(120);
+  setStatus("💥 <b>" + slotLabel(slot) + "</b> killed <b>" + victims.map(slotLabel).join(", ") + "</b> — back to START!");
+  return Promise.all(victims.map(function(v){
+    var tk = tokens[v].grp, from = tk.position.clone(), to = tokenPosFor(0, v);
+    return tween(0.95, function(e, raw){
+      lerpV(from, to, e, tk.position);
+      tk.position.y = lerp(from.y, to.y, e) + Math.sin(e * Math.PI) * 1.1;
+      tk.rotation.y = raw * Math.PI * 6;
+      var sc = 1 + Math.sin(raw * Math.PI) * 0.35;
+      tk.scale.set(sc, sc, sc);
+    }).then(function(){
+      tk.rotation.y = 0; tk.scale.set(1,1,1); tk.position.copy(to);
+      positions[v] = 0; dispPos[v] = 0;
+    });
+  })).then(function(){ renderChipsForMode(); return wait(350); });
+}
 /* Hop step-by-step from fromPos by rollVal, then snake/ladder to finalPos. */
 function animateMoveSequence(slot, fromPos, rollVal, finalPos, label){
   statusLock = true; busy = true; turnStartedAt = performance.now();
@@ -3035,6 +3078,7 @@ function animateMoveSequence(slot, fromPos, rollVal, finalPos, label){
       positions[slot] = finalPos; dispPos[slot] = finalPos;
       tokens[slot].grp.position.copy(tokenPosFor(finalPos, slot));
       renderChipsForMode();
+      return killVictims(slot, finalPos);
     });
   }
   return chain.then(function(){
@@ -4100,6 +4144,23 @@ function onlineRoll(){
         if (snakeMap[pos] !== undefined) pos = snakeMap[pos];
         else if (ladderMap[pos] !== undefined) pos = ladderMap[pos];
         p.position = pos;
+        /* v1.40 goti kill (online): final khanay par dusray player ki
+           goti ho to kill — position 0 (START). Team-mate safe. */
+        cur.lastKilled = null;
+        if (pos >= 1 && pos <= 99){
+          var slotOfK = { green:0, red:1, blue:2, yellow:3 };
+          var myTeamK = (slotOfK[p.color]===0 || slotOfK[p.color]===3) ? 0 : 1;
+          var killed = [];
+          Object.keys(players).forEach(function(k){
+            if (k === uid) return;
+            var q = players[k];
+            if ((q.position || 0) !== pos) return;
+            var qt = (slotOfK[q.color]===0 || slotOfK[q.color]===3) ? 0 : 1;
+            if (cur.team && qt === myTeamK) return; /* team-mate kill nahi */
+            q.position = 0; killed.push(k);
+          });
+          if (killed.length) cur.lastKilled = killed;
+        }
         if (pos === 100 && !cur.team) cur.winner = uid;
         if (pos === 100 && cur.team){
           var slotOf = { green:0, red:1, blue:2, yellow:3 };
@@ -4948,7 +5009,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.39", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.40", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
