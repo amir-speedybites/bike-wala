@@ -1756,6 +1756,20 @@ body.in-game .controls .ibtn{width:34px;height:34px;min-height:34px;}
 #chatPanel .chat-row.online-only{display:flex !important;}
 .chat-offline-note{display:none !important;}
 </style>
+<style id="v144css">/* v1.44 Amir: har konay player, local mein room code nahi, top overlap fix */
+body.in-game #gameUI{padding-top:calc(env(safe-area-inset-top,0px) + 34px) !important;}
+body.in-game .roomline{display:flex !important;align-items:center;gap:8px;min-height:34px;}
+body.in-game .roomline .rl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.in-game #leaveBtn{flex:none;margin-left:auto;}
+body:not(.online-mode) #shareBar,body.local-mode #shareBar{display:none !important;}
+body.in-game .chiprow{display:flex !important;justify-content:space-between;align-items:center;min-height:46px;flex:none;position:relative;z-index:5;}
+body.in-game .side{display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;}
+body.in-game .side-tr,body.in-game .side-br{justify-content:flex-end;margin-left:auto;}
+body.in-game .chip{width:116px;min-height:42px !important;}
+body.in-game .chip .nm{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body.in-game .chip .sq{font-size:.88rem;white-space:nowrap;}
+body.in-game .pdice{width:42px;height:42px;min-height:42px !important;flex:none;}
+</style>
 </head>
   <body>
     <div id="splash" aria-hidden="true">
@@ -3210,6 +3224,11 @@ function renderChipsForMode(){
     }));
   } else if (mode === "online"){ renderOnlineChips(); }
 }
+function buildPlaceholderChips(){
+  buildChips(PLAYERS.map(function(pp,i){
+    return { name:pp.name, css:pp.css, ink:pp.ink, diceCss:pp.diceCss, initial:String(i+1), photo:"", posText:"Waiting\u2026", active:false, won:false, empty:true, slot:i, corner:cornerFor(i,4), diceHidden:false, diceLive:false };
+  }));
+}
 function setRing(slot){
   tokens.forEach(function(tk, i){ tk.ring.visible = (i === slot); });
 }
@@ -3330,7 +3349,7 @@ function startLocal(team){
   teamMode = !!team; vsComputer = !team && offMode === "computer";
   if (teamMode) playerCount = 4;
   mode = "local"; roomCode = null; /* v1.34 offline mein room code/share panel kabhi nahi */
-  var sb=document.getElementById("shareBar"); if(sb) sb.classList.add("hidden");
+  var sb=document.getElementById("shareBar"); if(sb){ sb.classList.add("hidden"); sb.style.display="none"; }
   positions = [0,0,0,0]; dispPos = [0,0,0,0]; current = 0; busy = false; pendingTap = null; statusLock = false; gameOver = false; lastRoll = 0; turnSeq++;
   clearLobbyOverlays();
   document.getElementById("lobby").classList.add("hidden");
@@ -3987,6 +4006,8 @@ function enterOnlineRoom(){
   tokens.forEach(function(tk, i){ tk.grp.visible = true; tk.grp.position.copy(tokenPosFor(0, i)); });
   dicereadEl.classList.remove("show"); diceFaces = [1,2,3,4];
   fitCamera();
+  roomLineEl.innerHTML = "ROOM <b>" + esc(roomCode) + "</b>";
+  buildPlaceholderChips();
   updateShareBar(); shareNote("");
   publishPresence();
   if (pendingInvite){ pendingInvite = false; setTimeout(openInviteSheet, 450); }
@@ -4249,6 +4270,9 @@ function updateShareBar(){
   var bar = document.getElementById("shareBar");
   if (!bar) return;
   var show = (mode === "online" && !!roomCode);
+  document.body.classList.toggle("online-mode", show);
+  document.body.classList.toggle("local-mode", mode === "local");
+  bar.style.display = show ? "" : "none";
   bar.classList.toggle("hidden", !show);
   if (show) document.getElementById("shareCodeText").textContent = roomCode;
 }
