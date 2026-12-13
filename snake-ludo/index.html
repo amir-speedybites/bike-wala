@@ -1723,7 +1723,7 @@ body.in-game .roomline .rl{font-size:.86rem;}
 </style>
 <style id="v137css">/* v1.37 clear board: no butterflies/birds/leaves/fireflies/vines/rays */ #jungleAnim,#jungleFg{display:none !important;}</style>
     <style id="v138css">/* v1.38 One Colour 02 Royal Blue board, navy bg gold frame */ body.in-game{background:linear-gradient(180deg,#0a1450 0%,#0d1b6e 45%,#050b36 100%) !important;} body.in-game .stage{background:linear-gradient(180deg,#0d1b6e,#08124a) !important;border-color:#d4a017 !important;}</style>
-<style id="v141css">/* v1.41 New Design 01 Jungle Emerald: full teez hara board, sunehra frame, board bara/chora/lamba full-screen */ body.in-game{background:linear-gradient(180deg,#064e2b 0%,#043d22 48%,#022b16 100%) !important;} body.in-game .wrap{padding:0 0 max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) !important;} body.in-game .stage{background:#043d22 !important;border:3px solid #f7b500 !important;border-radius:10px;padding:0 !important;} body.in-game .chiprow{padding:2px 3px 1px !important;} body.in-game .chiprow-bottom{padding-top:2px !important;} body.in-game .side{min-height:44px !important;} body.in-game .chip{width:108px;min-height:40px !important;} body.in-game .pdice{width:44px;height:44px;min-height:44px !important;} body.in-game .pdice svg{width:34px;height:34px;} body.in-game .status{padding:2px 8px !important;font-size:.86rem;} body.in-game .roomline{padding:1px 6px 1px 10px !important;} body.in-game .controls{margin-top:1px;} body.in-game .controls .ibtn{width:36px;height:36px;min-height:36px;}#d13offlineCard{position:absolute;left:51.1%;top:31.6%;width:36.5%;height:20.3%;z-index:2;pointer-events:none;border-radius:6cqw;box-sizing:border-box;background:linear-gradient(160deg,#2dd4ee 0%,#0ea5b7 45%,#077a94 100%);border:.7cqw solid rgba(207,250,254,.85);box-shadow:inset 0 1.2cqw 2cqw rgba(255,255,255,.55),inset 0 -2cqw 3cqw rgba(4,47,66,.45),0 1.5cqw 3cqw rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding-top:2.2cqw;font-family:"Fredoka","Nunito",sans-serif;}
+<style id="v141css">/* v1.42 Amir: v1.40 full teez blue board wapas, lambai+chorai dono bara full-screen */ body.in-game{background:linear-gradient(180deg,#001a66 0%,#00124d 48%,#000a33 100%) !important;} body.in-game .wrap{padding:0 0 max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) !important;} body.in-game .stage{background:#00124d !important;border:3px solid #6d28d9 !important;border-radius:10px;padding:0 !important;} body.in-game .chiprow{padding:2px 3px 1px !important;} body.in-game .chiprow-bottom{padding-top:2px !important;} body.in-game .side{min-height:44px !important;} body.in-game .chip{width:108px;min-height:40px !important;} body.in-game .pdice{width:44px;height:44px;min-height:44px !important;} body.in-game .pdice svg{width:34px;height:34px;} body.in-game .status{padding:2px 8px !important;font-size:.86rem;} body.in-game .roomline{padding:1px 6px 1px 10px !important;} body.in-game .controls{margin-top:1px;} body.in-game .controls .ibtn{width:36px;height:36px;min-height:36px;}#d13offlineCard{position:absolute;left:51.1%;top:31.6%;width:36.5%;height:20.3%;z-index:2;pointer-events:none;border-radius:6cqw;box-sizing:border-box;background:linear-gradient(160deg,#2dd4ee 0%,#0ea5b7 45%,#077a94 100%);border:.7cqw solid rgba(207,250,254,.85);box-shadow:inset 0 1.2cqw 2cqw rgba(255,255,255,.55),inset 0 -2cqw 3cqw rgba(4,47,66,.45),0 1.5cqw 3cqw rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding-top:2.2cqw;font-family:"Fredoka","Nunito",sans-serif;}
 #d13offlineCard .oc-title{color:#fff;font-weight:700;font-size:5.9cqw;white-space:nowrap;text-align:center;width:100%;line-height:1;text-shadow:0 .7cqw 1cqw rgba(4,47,66,.65);letter-spacing:.02em;}
 #d13offlineCard .oc-circle{flex:none;margin-top:2.6cqw;width:22cqw;height:22cqw;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffb199,#f27059 55%,#d94f3d);border:.8cqw solid #ffe3b3;box-shadow:inset 0 1cqw 2cqw rgba(255,255,255,.6),0 1cqw 2.4cqw rgba(0,0,0,.35);display:grid;place-items:center;font-size:11cqw;line-height:1;}
 #d13offlineCard .oc-sub{margin-top:2.2cqw;color:#ecfeff;font-weight:700;font-size:3.35cqw;white-space:nowrap;text-align:center;width:100%;text-shadow:0 .5cqw .8cqw rgba(4,47,66,.7);}
@@ -2194,18 +2194,18 @@ var PLAYERS = [
 ];
 var COLOR_SLOT = { green:0, red:1, blue:2, yellow:3 };
 var SNAKES = [ /* v1.32 Board 08 saanp: gehra hara glossy, sab yahi look */
-  { head:99, tail:54, name:"Ruby serpent",    base:"#e11d2e", dark:"#450a0a", light:"#fca5a5" },
-  { head:87, tail:49, name:"Orange serpent",  base:"#f97316", dark:"#431407", light:"#fdba74" },
-  { head:70, tail:26, name:"Blue serpent",    base:"#0284c7", dark:"#082f49", light:"#7dd3fc" },
-  { head:56, tail:18, name:"Purple serpent",  base:"#9333ea", dark:"#3b0764", light:"#d8b4fe" },
-  { head:43, tail:5,  name:"Pink serpent",    base:"#ec4899", dark:"#500724", light:"#fbcfe8" }
+  { head:99, tail:54, name:"Green serpent",   base:"#15803d", dark:"#450a0a", light:"#fca5a5" },
+  { head:87, tail:49, name:"Ruby serpent",    base:"#dc2626", dark:"#431407", light:"#fdba74" },
+  { head:70, tail:26, name:"Teal serpent",    base:"#0d9488", dark:"#042f2e", light:"#5eead4" },
+  { head:56, tail:18, name:"Orange serpent",  base:"#ea580c", dark:"#431407", light:"#fdba74" },
+  { head:43, tail:5,  name:"Magenta serpent", base:"#c026d3", dark:"#4a044e", light:"#f0abfc" }
 ];
 var LADDERS = [ /* v1.40 Amir order: kul 5 ladders — 1 chhoti 3 line (rows), 2 darmiyani 5 line, 2 lambi 7 line; har ladder apni alag lane mein, koi ladder dusri ko cross/overlap nahi karti */
-  { from:34, to:68, color:0xd99a06 }, /* 3 rows: row4 -> row7, right-mid lane */
-  { from:21, to:80, color:0xe8a90c }, /* 5 rows: row3 -> row8, far-left lane */
-  { from:9,  to:51, color:0xc98a04 }, /* 5 rows: row1 -> row6, far-right lane */
-  { from:19, to:83, color:0xf2b705 }, /* 7 rows: row2 -> row9, left lane */
-  { from:15, to:85, color:0xd99a06 }  /* 7 rows: row2 -> row9, centre lane */
+  { from:34, to:68, color:0x8a4d12 }, /* 3 rows: row4 -> row7, right-mid lane */
+  { from:21, to:80, color:0x9c5a10 }, /* 5 rows: row3 -> row8, far-left lane */
+  { from:9,  to:51, color:0x7c3f08 }, /* 5 rows: row1 -> row6, far-right lane */
+  { from:19, to:83, color:0xa86a14 }, /* 7 rows: row2 -> row9, left lane */
+  { from:15, to:85, color:0x8a4d12 }  /* 7 rows: row2 -> row9, centre lane */
 ];
 var snakeMap = {}, ladderMap = {};
 SNAKES.forEach(function(s){ snakeMap[s.head] = s.tail; });
@@ -2216,7 +2216,7 @@ LADDERS.forEach(function(l){ ladderMap[l.from] = l.to; });
    artwork. No dull or faded pastels. The big WHITE bold numbers on
    top carry a thick dark outline, so they read clearly on every
    vivid colour. */
-var TILE_COLORS = ["#b8f53d", "#00a651"]; /* v1.41 New Design 01 Jungle Emerald FULL TEEZ: lime + emerald checker (Amir: full teez colour) */ /* v1.32 Board 08 Amir pick: turquoise + coral */
+var TILE_COLORS = ["#0061ff", "#0052f0"]; /* v1.42 v1.40 FULL TEEZ vivid blue wapas (Amir: yahi sahi hai) */ /* v1.32 Board 08 Amir pick: turquoise + coral */
 
 /* ---------------- Shared state ---------------- */
 var mode = null;              /* 'local' | 'online' */
@@ -2246,7 +2246,7 @@ function squareGrid(n){
    sitting as a small square. Everything placed from squareWorld —
    tiles, snakes, ladders, tokens, the START strip — follows the
    stretch automatically. */
-var BOARD_STRETCH = 1.42; /* v1.41 Amir: board bara, chora, length mein lamba — full-screen zoom */
+var BOARD_STRETCH = 1.42; /* v1.42 Amir: lambai aur chorai dono mein bara, full screen bhara */
 function squareWorld(n){
   var g = squareGrid(n);
   return { x: g.col - 4.5, z: (4.5 - g.row) * BOARD_STRETCH };
@@ -2391,10 +2391,10 @@ function tileTexture(num, colorCss){
   var c = document.createElement("canvas"); c.width = c.height = 512;
   var g = c.getContext("2d");
   g.scale(2, 2);
-  var light = (colorCss === "#b8f53d");
+  var pink = (colorCss !== "#0052f0");
   var base = g.createLinearGradient(0,0,0,256);
-  if (light){ base.addColorStop(0,"#dcff5e"); base.addColorStop(0.45,"#b8f53d"); base.addColorStop(1,"#79d400"); }
-  else { base.addColorStop(0,"#00d65f"); base.addColorStop(0.55,"#00a651"); base.addColorStop(1,"#00703a"); }
+  if (pink){ base.addColorStop(0,"#3d8bff"); base.addColorStop(0.45,"#0061ff"); base.addColorStop(1,"#0040d9"); }
+  else { base.addColorStop(0,"#2f7bff"); base.addColorStop(0.55,"#0052f0"); base.addColorStop(1,"#0033b8"); }
   g.fillStyle = base; g.fillRect(0,0,256,256);
   var gloss = g.createLinearGradient(0,0,256,256);
   gloss.addColorStop(0,"rgba(255,255,255,.42)"); gloss.addColorStop(0.38,"rgba(255,255,255,.06)");
@@ -2402,9 +2402,9 @@ function tileTexture(num, colorCss){
   g.fillStyle = gloss; g.fillRect(0,0,256,256);
   /* 3D bevel: bright top/left, dark bottom/right, deep border */
   g.fillStyle = "rgba(255,255,255,.75)"; g.fillRect(0,0,256,10); g.fillRect(0,0,10,256);
-  g.fillStyle = "rgba(3,61,30,.92)";
+  g.fillStyle = "rgba(6,14,80,.92)";
   g.fillRect(0,246,256,10); g.fillRect(246,0,10,256);
-  g.strokeStyle = "#064e2b"; g.lineWidth = 6; g.strokeRect(3,3,250,250);
+  g.strokeStyle = "#0a1a6e"; g.lineWidth = 6; g.strokeRect(3,3,250,250);
   g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.strokeRect(14,14,228,228);
   var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = MAX_ANISO;
   tileTexCache[colorCss] = t;
@@ -2430,11 +2430,11 @@ function drawNumberPlate(g, W, H, num){
      digit: real canvas shadowBlur across 100 plates is one of the
      slowest 2D operations there is and stalled the board's first
      appearance on modest phones. The offset copy looks the same. */
-  g.strokeStyle = "rgba(0,45,20,.92)"; g.lineWidth = fs * 0.15;
+  g.strokeStyle = "rgba(0,16,80,.85)"; g.lineWidth = fs * 0.15;
   g.strokeText(s, W/2 + 3 * k, cy + 5 * k);
-  g.fillStyle = "rgba(0,45,20,.92)";
+  g.fillStyle = "rgba(0,16,80,.85)";
   g.fillText(s, W/2 + 3 * k, cy + 5 * k);
-  g.strokeStyle = "#043d1e";
+  g.strokeStyle = "#001a66";
   g.strokeText(s, W/2, cy);
   g.strokeText(s, W/2, cy); /* v1.39 white bold number, gehra outline */
   g.fillStyle = "#ffffff";
@@ -2467,17 +2467,17 @@ if (document.fonts && document.fonts.ready){
 /* ---------------- board ---------------- */
 var boardGroup = new THREE.Group(); scene.add(boardGroup);
 var woodTex = woodTexture(); woodTex.repeat.set(3,5);
-var woodMat = new THREE.MeshStandardMaterial({ color:0xf2a007, roughness:0.30, metalness:0.65 }); /* v1.41 Jungle Emerald sunehra frame */
+var woodMat = new THREE.MeshStandardMaterial({ color:0x6d28d9, roughness:0.32, metalness:0.65 }); /* v1.40 purple frame */
 var frame = new THREE.Mesh(new THREE.BoxGeometry(10.22, 0.62, 10.22 * BOARD_STRETCH), woodMat);
 frame.position.y = -0.32; frame.castShadow = true; frame.receiveShadow = true;
 boardGroup.add(frame);
 var trim = new THREE.Mesh(
   new THREE.BoxGeometry(10.30, 0.1, 10.30 * BOARD_STRETCH),
-  new THREE.MeshStandardMaterial({ color:0xffd23f, roughness:0.26, metalness:0.60 })
+  new THREE.MeshStandardMaterial({ color:0xa78bfa, roughness:0.28, metalness:0.55 })
 );
 trim.position.y = -0.06; boardGroup.add(trim);
 
-var sideMat = new THREE.MeshStandardMaterial({ color:0x064e2b, roughness:0.6 });
+var sideMat = new THREE.MeshStandardMaterial({ color:0x0a2e3a, roughness:0.6 });
 var plateGeo = new THREE.PlaneGeometry(1.08, 0.80);
 for (var n=1; n<=100; n++){
   var gw = squareWorld(n), gg = squareGrid(n);
@@ -5014,7 +5014,7 @@ document.getElementById("backYes").addEventListener("click", function(){
 document.getElementById("backNo").addEventListener("click", hideBackConfirm);
 refreshContinueBtn();
 /* Small public hook (version check / QA automation). */
-window.SnakeLudo = { version:"1.41", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
+window.SnakeLudo = { version:"1.42", getSaved:loadSaved, continueGame:continueGame, openInvite:openInviteSheet, inviteFriends:inviteFriends,
   iceServers:ICE_SERVERS,
   state:function(){ return { mode:mode, uid:uid, roomCode:roomCode,
     turnUid: room ? room.turnUid : null, started: roomStarted(),
